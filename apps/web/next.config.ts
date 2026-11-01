@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   typedRoutes: true,
   experimental: {
-    appNewScrollHandler: true,
     cachedNavigations: true,
     inlineCss: true,
     prefetchInlining: true,
