@@ -7,8 +7,8 @@ import { cn } from "@workspace/ui/lib/utils"
 
 export const metadata: Metadata = {
   title: {
-    default: "Kalani Bridge · Webhook → AWS Runbook",
-    template: "%s · Kalani Bridge",
+    default: "AppSheet to Shopify",
+    template: "%s",
   },
   description:
     "Internal runbook for Kalani Hardwoods: replacing WebhookRelay with an AWS-native ingest path between AppSheet and Shopify.",

@@ -12,11 +12,9 @@ import {
   IconLayoutDashboard,
   IconMailbox,
   IconReceipt2,
-  IconRoute,
   IconServer2,
   IconShieldLock,
   IconUsersGroup,
-  IconWebhook,
 } from "@tabler/icons-react"
 
 export type NavItem = {
@@ -27,31 +25,19 @@ export type NavItem = {
 }
 
 export type NavSection = {
-  label: string
+  /** Omit to render the group without a heading. */
+  label?: string
   items: NavItem[]
 }
 
 export const nav: NavSection[] = [
   {
-    label: "Start here",
     items: [
       {
         title: "Overview",
-        href: "/overview",
+        href: "/get-started/overview",
         icon: IconLayoutDashboard,
-        description: "What this bridge is and why it exists.",
-      },
-      {
-        title: "Architecture",
-        href: "/architecture",
-        icon: IconRoute,
-        description: "The end-to-end ingest path, component by component.",
-      },
-      {
-        title: "Leaving WebhookRelay",
-        href: "/webhookrelay",
-        icon: IconWebhook,
-        description: "What WebhookRelay did, and its AWS equivalent.",
+        description: "The llms.txt docs and their endpoints.",
       },
     ],
   },
@@ -60,25 +46,25 @@ export const nav: NavSection[] = [
     items: [
       {
         title: "Account & region",
-        href: "/aws/account",
+        href: "/get-started/aws/account",
         icon: IconBuildingBank,
         description: "The akahione account and us-west-2.",
       },
       {
         title: "Adding people",
-        href: "/aws/users",
+        href: "/get-started/aws/users",
         icon: IconUsersGroup,
         description: "IAM Identity Center users, roles, and naming.",
       },
       {
         title: "Budget service account",
-        href: "/aws/service-account",
+        href: "/get-started/aws/service-account",
         icon: IconKey,
         description: "The one read-only automation identity.",
       },
       {
         title: "Budget & usage",
-        href: "/aws/budget",
+        href: "/get-started/aws/budget",
         icon: IconReceipt2,
         description: "Live spend, caps, and where to change them.",
       },
@@ -89,43 +75,43 @@ export const nav: NavSection[] = [
     items: [
       {
         title: "What to build",
-        href: "/deploy",
+        href: "/get-started/deploy",
         icon: IconServer2,
         description: "Every AWS component, in build order.",
       },
       {
         title: "API Gateway",
-        href: "/deploy/api-gateway",
+        href: "/get-started/deploy/api-gateway",
         icon: IconApi,
         description: "Two public routes, HMAC on delete.",
       },
       {
         title: "EventBridge",
-        href: "/deploy/eventbridge",
+        href: "/get-started/deploy/eventbridge",
         icon: IconArrowsSplit,
         description: "Bus, rules, retries, fan-out.",
       },
       {
         title: "Lambda",
-        href: "/deploy/lambda",
+        href: "/get-started/deploy/lambda",
         icon: IconFunction,
         description: "The payload transformation, two handlers.",
       },
       {
         title: "Dead-letter queue",
-        href: "/deploy/dlq",
+        href: "/get-started/deploy/dlq",
         icon: IconMailbox,
         description: "SQS safety net on the delete path.",
       },
       {
         title: "IAM roles",
-        href: "/deploy/iam-roles",
+        href: "/get-started/deploy/iam-roles",
         icon: IconShieldLock,
         description: "The three least-privilege service roles.",
       },
       {
         title: "Hosting this site",
-        href: "/deploy/hosting",
+        href: "/get-started/deploy/hosting",
         icon: IconCloudUpload,
         description: "How the docs app itself runs on AWS.",
       },
@@ -136,13 +122,13 @@ export const nav: NavSection[] = [
     items: [
       {
         title: "Gotchas",
-        href: "/hardening",
+        href: "/get-started/hardening",
         icon: IconAlertTriangle,
         description: "The traps in this design, and how each is closed.",
       },
       {
         title: "Monitoring",
-        href: "/monitoring",
+        href: "/get-started/monitoring",
         icon: IconActivityHeartbeat,
         description: "Alarms, log retention, and the cutover checklist.",
       },

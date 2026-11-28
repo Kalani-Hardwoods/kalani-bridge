@@ -49,7 +49,7 @@ export default function LoginPage() {
           </Link>
           <div>
             <h1 className="max-w-md font-heading text-3xl font-semibold tracking-tight text-balance">
-              Internal runbook for the AppSheet → Shopify webhook bridge.
+              Internal runbook for the AppSheet to Shopify webhook bridge.
             </h1>
             <p className="mt-4 max-w-md text-sm text-muted-foreground">
               Sign in to view setup guides, deploy steps, and live budget
@@ -149,7 +149,7 @@ export default function LoginPage() {
               This form is intentionally non-functional. Authentication will be
               wired up manually — see{" "}
               <Link
-                href="/deploy/hosting"
+                href="/get-started/deploy/hosting"
                 className="font-medium text-foreground underline-offset-4 hover:underline"
               >
                 Hosting this site

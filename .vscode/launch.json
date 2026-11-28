@@ -1,0 +1,39 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Next.js: dev server",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "pnpm dev",
+            "cwd": "${workspaceFolder}/apps/web"
+        },
+        {
+            "name": "Launch Microsoft Edge",
+            "type": "msedge",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}/apps/web",
+            "runtimeArgs": ["--remote-debugging-port=9222"],
+            "presentation": { "hidden": true }
+        },
+        {
+            "name": "Open Edge DevTools",
+            "type": "vscode-edge-devtools.debug",
+            "request": "attach",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}/apps/web",
+            "presentation": { "hidden": true }
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Next.js: full stack (Edge)",
+            "configurations": ["Next.js: dev server", "Launch Microsoft Edge", "Open Edge DevTools"],
+            "stopAll": true
+        }
+    ]
+}
