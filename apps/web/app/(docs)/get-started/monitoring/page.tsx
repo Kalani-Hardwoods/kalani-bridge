@@ -6,12 +6,18 @@ import {
   IconArrowRight,
   IconBell,
   IconChecklist,
+  IconExternalLink,
+  IconReceipt2,
+  IconRefresh,
+  IconSettings,
+  IconTrendingUp,
 } from "@tabler/icons-react"
 
 import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
 import { CodeBlock } from "@/components/code-block"
+import { UsageChart } from "@/components/usage-chart"
 import {
   Alert,
   AlertDescription,
@@ -26,6 +32,19 @@ import {
   TableRow,
 } from "@workspace/ui/components/table"
 import { Badge } from "@workspace/ui/components/badge"
+import { Separator } from "@workspace/ui/components/separator"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@workspace/ui/components/card"
+import {
+  Progress,
+  ProgressLabel,
+  ProgressValue,
+} from "@workspace/ui/components/progress"
 
 export const metadata = { title: "Monitoring" }
 
@@ -92,6 +111,14 @@ const alarms = [
   },
 ]
 
+const services = [
+  { name: "Lambda", spend: "$1.42", pct: 36 },
+  { name: "API Gateway", spend: "$1.08", pct: 27 },
+  { name: "EventBridge", spend: "$0.71", pct: 18 },
+  { name: "CloudWatch", spend: "$0.49", pct: 12 },
+  { name: "SQS", spend: "$0.24", pct: 7 },
+]
+
 const snsTopic = `aws sns create-topic \\
   --name kalani-bridge-alerts \\
   --region us-west-2
@@ -118,7 +145,7 @@ export default function MonitoringPage() {
   return (
     <div className="space-y-10">
       <PageHeader
-        eyebrow="Make it survive"
+        eyebrow="Maintenance"
         icon={IconActivityHeartbeat}
         crumbs={[
           { title: "Runbook", href: "/get-started/overview" },
@@ -194,6 +221,7 @@ export default function MonitoringPage() {
           within a week.
         </p>
       </section>
+
 
       <section className="space-y-4">
         <div className="flex items-center gap-2">
@@ -300,12 +328,213 @@ export default function MonitoringPage() {
         </AlertDescription>
       </Alert>
 
+      <Separator className="bg-border/60" />
+
+      <section id="budget" className="scroll-mt-24 space-y-6">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <IconReceipt2 className="size-5 text-primary" />
+            <h2 className="font-heading text-xl font-semibold">
+              Budget &amp; usage
+            </h2>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Watch the spend as well as the errors. A small always-on bridge
+            should cost a few dollars a month; a sudden jump usually means a
+            retry storm or something unexpected hitting a route. These numbers
+            come from the read-only budget service account.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <IconRefresh className="size-3.5" />
+          <span>
+            Sample figures shown. Live values are fetched via{" "}
+            <span className="font-mono">KalaniBudgetReader</span>.
+          </span>
+          <Badge
+            variant="outline"
+            className="ml-auto border-primary/30 bg-primary/5 text-primary"
+          >
+            Last synced: just now
+          </Badge>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Card className="border-primary/30 bg-primary/5">
+            <CardHeader className="pb-2">
+              <CardDescription>Month to date</CardDescription>
+              <CardTitle className="font-heading text-3xl">$3.94</CardTitle>
+            </CardHeader>
+            <CardContent className="text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1 text-primary">
+                <IconTrendingUp className="size-3.5" /> +4% vs last month
+              </span>
+            </CardContent>
+          </Card>
+          <Card className="border-border/60 bg-card/50">
+            <CardHeader className="pb-2">
+              <CardDescription>Monthly budget cap</CardDescription>
+              <CardTitle className="font-heading text-3xl">$25.00</CardTitle>
+            </CardHeader>
+            <CardContent className="text-xs text-muted-foreground">
+              Alert threshold at 80% ($20.00)
+            </CardContent>
+          </Card>
+          <Card className="border-border/60 bg-card/50">
+            <CardHeader className="pb-2">
+              <CardDescription>Forecast (month end)</CardDescription>
+              <CardTitle className="font-heading text-3xl">$4.30</CardTitle>
+            </CardHeader>
+            <CardContent className="text-xs text-muted-foreground">
+              Comfortably under cap
+            </CardContent>
+          </Card>
+        </div>
+
+        <Card className="border-border/60 bg-card/50">
+          <CardHeader>
+            <CardTitle className="text-base">Budget consumed</CardTitle>
+            <CardDescription>$3.94 of $25.00 monthly cap</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <Progress value={16}>
+              <ProgressLabel>Utilization</ProgressLabel>
+              <ProgressValue />
+            </Progress>
+            <p className="text-xs text-muted-foreground">
+              16% used — you would need a ~6× spike to reach the alert
+              threshold.
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="border-border/60 bg-card/50">
+          <CardHeader>
+            <CardTitle className="text-base">Spend over time</CardTitle>
+            <CardDescription>Last six months, all services</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <UsageChart />
+          </CardContent>
+        </Card>
+
+        <div className="space-y-3">
+          <h3 className="font-heading text-base font-semibold">By service</h3>
+          <div className="overflow-hidden rounded-xl border border-border/60">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/40 hover:bg-muted/40">
+                  <TableHead>Service</TableHead>
+                  <TableHead className="w-[120px]">MTD</TableHead>
+                  <TableHead>Share</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {services.map((s) => (
+                  <TableRow key={s.name} className="border-border/50">
+                    <TableCell className="font-medium">{s.name}</TableCell>
+                    <TableCell className="font-mono">{s.spend}</TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <div className="h-2 w-full max-w-[160px] overflow-hidden rounded-full bg-muted">
+                          <div
+                            className="h-full rounded-full bg-primary"
+                            style={{ width: `${s.pct}%` }}
+                          />
+                        </div>
+                        <span className="w-9 text-right font-mono text-xs text-muted-foreground">
+                          {s.pct}%
+                        </span>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <div className="flex items-center gap-2">
+            <IconSettings className="size-4 text-primary" />
+            <h3 className="font-heading text-base font-semibold">
+              Need to change something?
+            </h3>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            These figures are read-only by design. Anything you actually change
+            happens in the AWS console — here is the door.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Card className="border-border/60 bg-card/50">
+              <CardHeader>
+                <CardTitle className="text-base">
+                  Change the cap or alerts
+                </CardTitle>
+                <CardDescription>
+                  Edit the budget amount, thresholds, and notification emails.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <LinkButton
+                  href="/get-started/console/budgets"
+                  variant="outline"
+                  size="sm"
+                >
+                  How to access in AWS
+                  <IconArrowRight className="size-4" />
+                </LinkButton>
+              </CardContent>
+            </Card>
+            <Card className="border-border/60 bg-card/50">
+              <CardHeader>
+                <CardTitle className="text-base">Cost Explorer</CardTitle>
+                <CardDescription>
+                  Slice spend by service, tag, or day for deeper digging.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <a
+                  href="https://us-east-1.console.aws.amazon.com/cost-management/home#/cost-explorer"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Open Cost Explorer
+                  <IconExternalLink className="size-4" />
+                </a>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        <Alert className="border-destructive/30 bg-destructive/5">
+          <IconAlertTriangle className="size-4 text-destructive" />
+          <AlertTitle>Numbers not updating?</AlertTitle>
+          <AlertDescription>
+            If these figures are stale or zero, the budget reader likely lost
+            access. Confirm the KalaniBudgetReader role still exists and its
+            policy is attached — see the{" "}
+            <LinkButton
+              href="/get-started/aws/service-account"
+              variant="link"
+              className="h-auto p-0 align-baseline"
+            >
+              budget monitor page
+            </LinkButton>
+            .
+          </AlertDescription>
+        </Alert>
+      </section>
+
       <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
-          Watch the spend as well as the errors.
+          That&apos;s the whole runbook. Keep it open the first week after
+          cutover.
         </p>
-        <LinkButton href="/get-started/aws/budget">
-          Next: Budget &amp; usage
+        <LinkButton href="/get-started/overview" variant="outline">
+          Back to overview
           <IconArrowRight className="size-4" />
         </LinkButton>
       </div>

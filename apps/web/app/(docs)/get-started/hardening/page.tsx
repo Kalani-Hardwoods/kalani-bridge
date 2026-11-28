@@ -198,7 +198,7 @@ export default function HardeningPage() {
   return (
     <div className="space-y-10">
       <PageHeader
-        eyebrow="Make it survive"
+        eyebrow="Maintenance"
         icon={IconAlertTriangle}
         crumbs={[{ title: "Runbook", href: "/get-started/overview" }, { title: "Gotchas" }]}
         title="The traps in this design"

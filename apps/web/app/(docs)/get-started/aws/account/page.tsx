@@ -33,6 +33,7 @@ import {
 } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 import { Separator } from "@workspace/ui/components/separator"
+import Link from "next/link"
 
 export const metadata = { title: "AWS account & region" }
 
@@ -51,55 +52,19 @@ export default function AwsAccountPage() {
         icon={IconBuildingBank}
         crumbs={[
           { title: "Runbook", href: "/get-started/overview" },
-          { title: "Account & region" },
+          { title: "Account information" },
         ]}
-        title="The akahione account"
-        description="One AWS account holds the whole bridge. Access is managed through IAM Identity Center — no long-lived console passwords handed around, no IAM users for people."
+        title="AWS account information"
+        description="Fundamental information about the AWS account."
       />
-
-      <section className="grid gap-4 sm:grid-cols-2">
-        {account.map((a) => (
-          <Item key={a.label} variant="outline" className="border-border/60">
-            <ItemMedia variant="icon">
-              <a.icon className="size-5" />
-            </ItemMedia>
-            <ItemContent>
-              <ItemDescription>{a.label}</ItemDescription>
-              <ItemTitle className={a.mono ? "font-mono" : undefined}>
-                {a.value}
-              </ItemTitle>
-            </ItemContent>
-          </Item>
-        ))}
-      </section>
-
-      <Alert className="border-primary/30 bg-primary/5">
-        <IconMapPin className="size-4 text-primary" />
-        <AlertTitle>Always build in us-west-2</AlertTitle>
-        <AlertDescription>
-          Kalani is based in Hawaiʻi, so <strong>us-west-2 (Oregon)</strong> is
-          the closest low-latency region. Create every resource — API Gateway,
-          EventBridge, Lambda, SQS — there. Mixing regions is the most common
-          way these pieces silently fail to see each other.
-        </AlertDescription>
-      </Alert>
-
-      <section className="space-y-4">
-        <h2 className="font-heading text-xl font-semibold">
-          IAM Identity Center
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          This is the front door for every human. Sign-in, roles, and adding
-          teammates all happen here.
-        </p>
-        <Card className="border-border/60 bg-card/50">
+<Card className="border-border/60 bg-card/50">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <IconShieldCheck className="size-5 text-primary" />
               Access portal
             </CardTitle>
             <CardDescription>
-              Bookmark this. It is where people log in to reach the console.
+              <b>Bookmark this link</b>. It is where people log in to reach the console.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -137,36 +102,39 @@ export default function AwsAccountPage() {
                   </Badge>
                 </ItemTitle>
                 <ItemDescription>
-                  The existing permission set with full administrator access. It
-                  is already assigned to <strong>nate.bass</strong>. Use it only
-                  for the manual setup work in this runbook.
+                  Use the SystemAdministrator role for day-to-day work. For more access, use the AdministratorAccess role, which is essentially the "super admin". <Link href="/get-started/aws/service-account" className="underline">
+                    <i>Need even more access?</i>
+                  </Link>
                 </ItemDescription>
               </ItemContent>
             </Item>
           </CardContent>
         </Card>
+      <section className="grid gap-4 sm:grid-cols-2">
+        {account.map((a) => (
+          <Item key={a.label} variant="outline" className="border-border/60">
+            <ItemMedia variant="icon">
+              <a.icon className="size-5" />
+            </ItemMedia>
+            <ItemContent>
+              <ItemDescription>{a.label}</ItemDescription>
+              <ItemTitle className={a.mono ? "font-mono" : undefined}>
+                {a.value}
+              </ItemTitle>
+            </ItemContent>
+          </Item>
+        ))}
       </section>
 
-      <Alert className="border-destructive/30 bg-destructive/5">
-        <IconShieldCheck className="size-4 text-destructive" />
-        <AlertTitle>Treat AdministratorAccess as a scalpel</AlertTitle>
-        <AlertDescription>
-          Full admin is needed to create roles and deploy services, but it
-          should not be anyone&apos;s day-to-day identity. The next page defines
-          narrower roles for everyday work, so admin is reached for only when a
-          task genuinely needs it.
-        </AlertDescription>
+      <Alert className="border-primary/30 bg-primary/5">
+        <IconMapPin className="size-4 text-primary" />
+        <AlertTitle>Always build in us-west-2. For more information, see <Link href="/get-started/hardening">cost efficiency</Link>.</AlertTitle>
       </Alert>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
-        <p className="text-sm text-muted-foreground">
-          Need to add someone, or decide which role they get?
-        </p>
-        <LinkButton href="/get-started/aws/users">
+        <LinkButton href="/get-started/aws/users" className="float-right">
           Next: Adding people
           <IconArrowRight className="size-4" />
         </LinkButton>
-      </div>
     </div>
   )
 }

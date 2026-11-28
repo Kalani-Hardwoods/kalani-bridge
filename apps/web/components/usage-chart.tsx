@@ -1,5 +1,6 @@
 "use client"
 
+import { useSyncExternalStore } from "react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 
 import {
@@ -22,7 +23,21 @@ const config = {
   spend: { label: "Spend (USD)", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
+const subscribe = () => () => {}
+
 export function UsageChart() {
+  // Recharts calls Math.random() while rendering, which Cache Components
+  // rejects during prerender. Render the chart on the client only.
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  )
+
+  if (!mounted) {
+    return <div className="aspect-[16/7] w-full" aria-hidden />
+  }
+
   return (
     <ChartContainer config={config} className="aspect-[16/7] w-full">
       <AreaChart data={data} margin={{ left: 4, right: 8, top: 8 }}>

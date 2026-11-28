@@ -6,8 +6,9 @@ import {
 } from "@tabler/icons-react"
 
 import { PageHeader } from "@/components/page-header"
+import { CopyButton } from "@/components/copy-button"
 import { LinkButton } from "@/components/link-button"
-import { llmsDocPath, llmsDocs } from "@/lib/llms"
+import { llmsDocPath, llmsDocs, llmsFullTxt } from "@/lib/llms"
 
 export const metadata = { title: "Overview" }
 
@@ -35,11 +36,12 @@ export default function OverviewPage() {
     <div className="space-y-10">
       <PageHeader
         icon={IconLayoutDashboard}
-        title="Overview"
-        description="The overview of this bridge, its architecture, and what it replaces from WebhookRelay are published as plain Markdown files, following the llms.txt convention."
+        title="Welcome to the Kalani Bridge guide"
+        description="This project uses AWS to bridge AppSheet and Shopify."
       />
 
       <section className="space-y-4 text-sm leading-relaxed text-muted-foreground">
+        <CopyButton text={llmsFullTxt} />
         <h2 className="font-heading text-xl font-semibold text-foreground">
           What is llms.txt?
         </h2>

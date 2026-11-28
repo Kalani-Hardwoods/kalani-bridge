@@ -11,7 +11,6 @@ import {
   IconKey,
   IconLayoutDashboard,
   IconMailbox,
-  IconReceipt2,
   IconServer2,
   IconShieldLock,
   IconUsersGroup,
@@ -45,7 +44,7 @@ export const nav: NavSection[] = [
     label: "AWS foundation",
     items: [
       {
-        title: "Account & region",
+        title: "Account information",
         href: "/get-started/aws/account",
         icon: IconBuildingBank,
         description: "The akahione account and us-west-2.",
@@ -57,16 +56,10 @@ export const nav: NavSection[] = [
         description: "IAM Identity Center users, roles, and naming.",
       },
       {
-        title: "Budget service account",
+        title: "Budget monitor role",
         href: "/get-started/aws/service-account",
         icon: IconKey,
         description: "The one read-only automation identity.",
-      },
-      {
-        title: "Budget & usage",
-        href: "/get-started/aws/budget",
-        icon: IconReceipt2,
-        description: "Live spend, caps, and where to change them.",
       },
     ],
   },
@@ -118,7 +111,7 @@ export const nav: NavSection[] = [
     ],
   },
   {
-    label: "Make it survive",
+    label: "Maintenance",
     items: [
       {
         title: "Gotchas",
@@ -130,7 +123,7 @@ export const nav: NavSection[] = [
         title: "Monitoring",
         href: "/get-started/monitoring",
         icon: IconActivityHeartbeat,
-        description: "Alarms, log retention, and the cutover checklist.",
+        description: "Alarms, spend, and the cutover checklist.",
       },
     ],
   },

@@ -32,8 +32,8 @@ export const allPosts: Post[] = [
     pages: 15,
   },
   {
-    title: "Maintain",
-    href: "/get-started/overview",
+    title: "Maintenance",
+    href: "/get-started/hardening",
     icon: IconRocket,
     description:
       "The full runbook for moving the AppSheet to Shopify bridge off WebhookRelay and onto AWS: account setup, people, the budget robot, every service in build order, and how to keep it running.",

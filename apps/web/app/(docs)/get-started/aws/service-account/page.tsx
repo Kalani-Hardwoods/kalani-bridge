@@ -30,7 +30,7 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card"
 
-export const metadata = { title: "Budget service account" }
+export const metadata = { title: "Budget monitor role" }
 
 const policyJson = `{
   "Version": "2012-10-17",
@@ -71,7 +71,7 @@ export default function ServiceAccountPage() {
         icon={IconKey}
         crumbs={[
           { title: "Runbook", href: "/get-started/overview" },
-          { title: "Budget service account" },
+          { title: "Budget monitor role" },
         ]}
         title="The one read-only robot"
         description="This documentation site shows live budget and usage numbers. To read them it needs an identity — and this is the only automation identity in the whole account. It can read cost and budget data and nothing else. It can create, change, or delete nothing."
@@ -236,10 +236,10 @@ export default function ServiceAccountPage() {
 
       <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
-          With the reader in place, the budget page can show live numbers.
+          Foundation done. Time to build the bridge itself.
         </p>
-        <LinkButton href="/get-started/aws/budget">
-          Next: Budget &amp; usage
+        <LinkButton href="/get-started/deploy">
+          Next: What to build
           <IconArrowRight className="size-4" />
         </LinkButton>
       </div>

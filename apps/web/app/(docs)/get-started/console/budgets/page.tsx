@@ -24,11 +24,11 @@ export default function ConsoleBudgetsPage() {
         eyebrow="Console reference"
         crumbs={[
           { title: "Runbook", href: "/get-started/overview" },
-          { title: "Budget & usage", href: "/get-started/aws/budget" },
+          { title: "Monitoring", href: "/get-started/monitoring#budget" },
           { title: "Change a budget" },
         ]}
         title="Changing the budget in AWS"
-        description="The budget page in this app is read-only. When you actually need to raise the cap, adjust an alert threshold, or change who gets notified, that happens in AWS Billing → Budgets. Here is exactly where to go."
+        description="The budget figures on the Monitoring page are read-only. When you actually need to raise the cap, adjust an alert threshold, or change who gets notified, that happens in AWS Billing → Budgets. Here is exactly where to go."
       />
 
       <Alert className="border-primary/30 bg-primary/5">
@@ -92,11 +92,11 @@ export default function ConsoleBudgetsPage() {
               Save. The read-only reader picks up the new numbers on its next
               sync, and the{" "}
               <LinkButton
-                href="/get-started/aws/budget"
+                href="/get-started/monitoring#budget"
                 variant="link"
                 className="h-auto p-0 align-baseline"
               >
-                budget page
+                Budget &amp; usage section
               </LinkButton>{" "}
               reflects them.
             </p>
@@ -108,7 +108,7 @@ export default function ConsoleBudgetsPage() {
         <IconBellRinging className="size-4" />
         <AlertTitle>If a budget alert fires</AlertTitle>
         <AlertDescription>
-          Open the budget page here first to see which service jumped, then use
+          Open the Budget &amp; usage section on the Monitoring page first to see which service jumped, then use
           Cost Explorer for the day-by-day breakdown. A spike almost always
           traces to a retry storm or an unexpected traffic source hitting a
           route.
@@ -116,7 +116,7 @@ export default function ConsoleBudgetsPage() {
       </Alert>
 
       <div className="flex justify-start">
-        <LinkButton href="/get-started/aws/budget" variant="outline">
+        <LinkButton href="/get-started/monitoring#budget" variant="outline">
           <IconArrowLeft className="size-4" />
           Back to Budget &amp; usage
         </LinkButton>

@@ -91,20 +91,9 @@ export default function AwsUsersPage() {
           { title: "Runbook", href: "/get-started/overview" },
           { title: "Adding people" },
         ]}
-        title="Adding people, with the right scope"
-        description="Every human is a manually-created IAM Identity Center user assigned to one permission set. These are for people, not automation — the only non-human identity is the read-only budget service account, documented separately."
+        title="Adding people to the AWS organization"
+        description="More information about AWS roles."
       />
-
-      <Alert className="border-border/60">
-        <IconInfoCircle className="size-4" />
-        <AlertTitle>Permission sets, not IAM users</AlertTitle>
-        <AlertDescription>
-          In Identity Center, a &quot;role&quot; is a{" "}
-          <strong>permission set</strong> assigned to a user for the akahione
-          account. Grant the narrowest set that lets someone do their job; reach
-          for <em>Admins</em> only when a task truly needs it.
-        </AlertDescription>
-      </Alert>
 
       <section className="space-y-4">
         <h2 className="font-heading text-xl font-semibold">
@@ -157,55 +146,6 @@ export default function AwsUsersPage() {
         </div>
       </section>
 
-      <section className="space-y-4">
-        <h2 className="font-heading text-xl font-semibold">
-          Naming conventions
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Consistent names make the assignment screen readable at a glance.
-        </p>
-        <div className="overflow-hidden rounded-xl border border-border/60">
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-muted/40 hover:bg-muted/40">
-                <TableHead>Thing</TableHead>
-                <TableHead>Convention</TableHead>
-                <TableHead className="hidden sm:table-cell">Example</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow className="border-border/50">
-                <TableCell>Username</TableCell>
-                <TableCell className="text-muted-foreground">
-                  first.last
-                </TableCell>
-                <TableCell className="hidden font-mono text-xs sm:table-cell">
-                  nate.bass
-                </TableCell>
-              </TableRow>
-              <TableRow className="border-border/50">
-                <TableCell>Permission set</TableCell>
-                <TableCell className="text-muted-foreground">
-                  Kalani + purpose (PascalCase)
-                </TableCell>
-                <TableCell className="hidden font-mono text-xs sm:table-cell">
-                  KalaniBridgeOperator
-                </TableCell>
-              </TableRow>
-              <TableRow className="border-border/50">
-                <TableCell>Group</TableCell>
-                <TableCell className="text-muted-foreground">
-                  plural role name
-                </TableCell>
-                <TableCell className="hidden font-mono text-xs sm:table-cell">
-                  BridgeOperators
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
-        </div>
-      </section>
-
       <section className="space-y-6">
         <h2 className="font-heading text-xl font-semibold">
           Adding a new user
@@ -255,6 +195,56 @@ export default function AwsUsersPage() {
         </Steps>
       </section>
 
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-xl font-semibold">
+          New naming conventions
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Consistent names make the assignment screen readable at a glance.
+        </p>
+        <div className="overflow-hidden rounded-xl border border-border/60">
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-muted/40 hover:bg-muted/40">
+                <TableHead>Thing</TableHead>
+                <TableHead>Convention</TableHead>
+                <TableHead className="hidden sm:table-cell">Example</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow className="border-border/50">
+                <TableCell>Username</TableCell>
+                <TableCell className="text-muted-foreground">
+                  first.last
+                </TableCell>
+                <TableCell className="hidden font-mono text-xs sm:table-cell">
+                  nate.bass
+                </TableCell>
+              </TableRow>
+              <TableRow className="border-border/50">
+                <TableCell>Permission set</TableCell>
+                <TableCell className="text-muted-foreground">
+                  Kalani + purpose (PascalCase)
+                </TableCell>
+                <TableCell className="hidden font-mono text-xs sm:table-cell">
+                  KalaniBridgeOperator
+                </TableCell>
+              </TableRow>
+              <TableRow className="border-border/50">
+                <TableCell>Group</TableCell>
+                <TableCell className="text-muted-foreground">
+                  plural role name
+                </TableCell>
+                <TableCell className="hidden font-mono text-xs sm:table-cell">
+                  BridgeOperators
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </div>
+      </section>
+
       <Alert className="border-primary/30 bg-primary/5">
         <IconUserPlus className="size-4 text-primary" />
         <AlertTitle>Off-boarding is the same list, in reverse</AlertTitle>
@@ -262,6 +252,17 @@ export default function AwsUsersPage() {
           When someone leaves, remove their user in Identity Center. Because
           there are no standalone IAM users or shared passwords, that one action
           fully revokes their access.
+        </AlertDescription>
+      </Alert>
+
+      <Alert className="border-border/60">
+        <IconInfoCircle className="size-4" />
+        <AlertTitle>Permission sets, not IAM users</AlertTitle>
+        <AlertDescription>
+          In Identity Center, a &quot;role&quot; is a{" "}
+          <strong>permission set</strong> assigned to a user for the akahione
+          account. Grant the narrowest set that lets someone do their job; reach
+          for <em>Admins</em> only when a task truly needs it.
         </AlertDescription>
       </Alert>
 
