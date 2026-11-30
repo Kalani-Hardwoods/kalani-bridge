@@ -33,13 +33,18 @@ import {
 } from "@workspace/ui/components/alert"
 import { Separator } from "@workspace/ui/components/separator"
 import Link from "next/link"
+import { Suspense } from "react"
+import {
+  ProtectedPlaceholder,
+  SensitiveValue,
+} from "@/components/sensitive-value"
 
 export const metadata = { title: "AWS account & region" }
 
 const account = [
   { icon: IconId, label: "Account name", value: "akahione" },
   { icon: IconId, label: "Account ID", value: "312635943953", mono: true },
-  { icon: IconMail, label: "Root email", value: "akahione597@gmail.com" },
+  { icon: IconMail, label: "Root email", sensitive: "aws.root_email" as const },
   { icon: IconMapPin, label: "Preferred region", value: "us-west-2 (Oregon)" },
 ]
 
@@ -106,7 +111,13 @@ export default function AwsAccountPage() {
             <ItemContent>
               <ItemDescription>{a.label}</ItemDescription>
               <ItemTitle className={a.mono ? "font-mono" : undefined}>
-                {a.value}
+                {a.sensitive ? (
+                  <Suspense fallback={<ProtectedPlaceholder />}>
+                    <SensitiveValue name={a.sensitive} />
+                  </Suspense>
+                ) : (
+                  a.value
+                )}
               </ItemTitle>
             </ItemContent>
           </Item>

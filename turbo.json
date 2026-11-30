@@ -5,6 +5,7 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "env": ["DATABASE_URL", "SENSITIVE_VALUES_KEY"],
       "outputs": [".next/**", "!.next/cache/**"]
     },
     "lint": {
