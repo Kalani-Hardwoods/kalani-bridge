@@ -108,10 +108,10 @@ export default function ConsoleBudgetsPage() {
         <IconBellRinging className="size-4" />
         <AlertTitle>If a budget alert fires</AlertTitle>
         <AlertDescription>
-          Open the Budget &amp; usage section on the Monitoring page first to see which service jumped, then use
-          Cost Explorer for the day-by-day breakdown. A spike almost always
-          traces to a retry storm or an unexpected traffic source hitting a
-          route.
+          Open the Budget &amp; usage section on the Monitoring page first to
+          see which service jumped, then use Cost Explorer for the day-by-day
+          breakdown. A spike almost always traces to a retry storm or an
+          unexpected traffic source hitting a route.
         </AlertDescription>
       </Alert>
 

@@ -200,7 +200,10 @@ export default function HardeningPage() {
       <PageHeader
         eyebrow="Maintenance"
         icon={IconAlertTriangle}
-        crumbs={[{ title: "Runbook", href: "/get-started/overview" }, { title: "Gotchas" }]}
+        crumbs={[
+          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Gotchas" },
+        ]}
         title="The traps in this design"
         description="Every item here is a way the bridge as first sketched would have failed in production. Each is already fixed on its own page — this page exists so the reasoning survives the next person who edits one of them, and so nobody re-introduces a trap while tidying up."
       />

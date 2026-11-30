@@ -38,8 +38,8 @@ export default function ReplayDlqPage() {
       <Steps>
         <Step n={1} title="Look before you touch anything">
           <p>
-            Peek at the stuck messages without hiding them from other readers.
-            A visibility timeout of 0 leaves them in place.
+            Peek at the stuck messages without hiding them from other readers. A
+            visibility timeout of 0 leaves them in place.
           </p>
           <CodeBlock shell code={peek} />
           <p>
@@ -106,9 +106,9 @@ export default function ReplayDlqPage() {
         <IconAlertTriangle className="size-4 text-destructive" />
         <AlertTitle>Don&apos;t purge the queue.</AlertTitle>
         <AlertDescription>
-          &ldquo;Purge&rdquo; in the SQS console deletes every message for
-          good. Those are real Shopify deletions; purging them leaves orphaned
-          rows in AppSheet that nobody will notice.
+          &ldquo;Purge&rdquo; in the SQS console deletes every message for good.
+          Those are real Shopify deletions; purging them leaves orphaned rows in
+          AppSheet that nobody will notice.
         </AlertDescription>
       </Alert>
     </article>

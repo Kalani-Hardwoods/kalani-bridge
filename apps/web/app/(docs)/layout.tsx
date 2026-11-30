@@ -20,7 +20,10 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "@workspace/ui/components/breadcrumb"
-import { DocsBreadcrumbPage, DocsNavigation } from "@/app/(docs)/docs-navigation"
+import {
+  DocsBreadcrumbPage,
+  DocsNavigation,
+} from "@/app/(docs)/docs-navigation"
 
 export default function DocsLayout({
   children,
@@ -29,14 +32,10 @@ export default function DocsLayout({
 }) {
   return (
     <div className="dark min-h-svh bg-background text-foreground">
-
       <SidebarProvider>
         <Sidebar variant="inset" className="border-border/60">
           <SidebarHeader>
-            <Link
-              href="/"
-              className="flex items-center gap-2.5 px-2 py-1.5"
-            >
+            <Link href="/" className="flex items-center gap-2.5 px-2 py-1.5">
               <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
                 <IconTree className="size-5" />
               </div>

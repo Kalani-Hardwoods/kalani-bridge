@@ -52,18 +52,18 @@ export default function OverviewPage() {
           >
             llms.txt
           </a>{" "}
-          is a proposed convention for a Markdown file at the root of a site.
-          It starts with the project name and a one-line summary, then lists
-          links to the documents that matter, each with a short description.
-          An AI assistant, or a person, can fetch one plain-text file and see
-          what is available without parsing the site&apos;s HTML.
+          is a proposed convention for a Markdown file at the root of a site. It
+          starts with the project name and a one-line summary, then lists links
+          to the documents that matter, each with a short description. An AI
+          assistant, or a person, can fetch one plain-text file and see what is
+          available without parsing the site&apos;s HTML.
         </p>
         <p>
           <code className="font-mono text-foreground">/llms.txt</code> is the
-          index. <code className="font-mono text-foreground">/llms-full.txt</code>{" "}
-          puts every document into one response. Each document is also
-          available on its own as a <code className="font-mono">.md</code>{" "}
-          file.
+          index.{" "}
+          <code className="font-mono text-foreground">/llms-full.txt</code> puts
+          every document into one response. Each document is also available on
+          its own as a <code className="font-mono">.md</code> file.
         </p>
       </section>
 
@@ -99,8 +99,8 @@ export default function OverviewPage() {
               Start setting up
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              The setup steps are in the sidebar, starting with the AWS
-              account. See also{" "}
+              The setup steps are in the sidebar, starting with the AWS account.
+              See also{" "}
               <Link
                 href="/get-started/hardening"
                 className="font-medium text-foreground underline-offset-4 hover:underline"

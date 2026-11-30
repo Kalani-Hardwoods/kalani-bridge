@@ -238,8 +238,10 @@ export const llmsTxt = `${summary}
 ## Docs
 
 ${llmsDocs
-    .map((doc) => `- [${doc.title}](${llmsDocPath(doc.slug)}): ${doc.description}`)
-    .join("\n")}
+  .map(
+    (doc) => `- [${doc.title}](${llmsDocPath(doc.slug)}): ${doc.description}`
+  )
+  .join("\n")}
 - [Full documentation](/llms-full.txt): All of the above in a single file
 
 ## Optional
@@ -252,4 +254,6 @@ export const llmsFullTxt = `${summary}
 ${llmsDocs.map((doc) => doc.body).join("\n---\n\n")}`
 
 export const textHeaders = { "Content-Type": "text/plain; charset=utf-8" }
-export const markdownHeaders = { "Content-Type": "text/markdown; charset=utf-8" }
+export const markdownHeaders = {
+  "Content-Type": "text/markdown; charset=utf-8",
+}

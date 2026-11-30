@@ -29,12 +29,7 @@ export function CopyButton({
   }, [text])
 
   return (
-    <Button
-      variant="outline"
-      size="sm"
-      className={className}
-      onClick={onCopy}
-    >
+    <Button variant="outline" size="sm" className={className} onClick={onCopy}>
       {status === "copied" ? (
         <IconCheck className="size-4 text-primary" />
       ) : status === "failed" ? (

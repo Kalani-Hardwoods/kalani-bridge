@@ -31,9 +31,10 @@ export default function RotateAppSheetKeyPage() {
       <Steps>
         <Step n={1} title="Issue a second key in AppSheet">
           <p>
-            In the AppSheet editor, open <strong>Settings → Integrations</strong>{" "}
-            and create a new application access key. Leave the old one enabled
-            — both work side by side until step 4.
+            In the AppSheet editor, open{" "}
+            <strong>Settings → Integrations</strong> and create a new
+            application access key. Leave the old one enabled — both work side
+            by side until step 4.
           </p>
         </Step>
 

@@ -1,10 +1,6 @@
 import type { Icon } from "@tabler/icons-react"
 import type { Route } from "next"
-import {
-  IconKey,
-  IconMailbox,
-  IconRocket,
-} from "@tabler/icons-react"
+import { IconKey, IconMailbox, IconRocket } from "@tabler/icons-react"
 
 export type Post = {
   title: string
@@ -25,8 +21,7 @@ export const allPosts: Post[] = [
     title: "Set up",
     href: "/get-started/overview",
     icon: IconRocket,
-    description:
-      " Set up once, by hand, then it just runs.",
+    description: " Set up once, by hand, then it just runs.",
     date: "2026-10-20",
     tags: ["Runbook", "AWS"],
     pages: 15,
@@ -45,8 +40,7 @@ export const allPosts: Post[] = [
     title: "Overview",
     href: "/get-started/overview",
     icon: IconRocket,
-    description:
-      "Learn more about the application architecture.",
+    description: "Learn more about the application architecture.",
     date: "2026-10-20",
     tags: ["Runbook", "AWS"],
     pages: 15,

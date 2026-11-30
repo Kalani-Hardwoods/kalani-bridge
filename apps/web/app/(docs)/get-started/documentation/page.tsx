@@ -29,7 +29,7 @@ const parts = [
   {
     icon: IconFileText,
     title: "The page",
-    body: "Renders <SensitiveValue name=\"…\" /> inside <Suspense> where the value belongs. The page itself never contains the value.",
+    body: 'Renders <SensitiveValue name="…" /> inside <Suspense> where the value belongs. The page itself never contains the value.',
   },
   {
     icon: IconLock,
@@ -56,7 +56,7 @@ const gotchas = [
   },
   {
     id: "always-locked",
-    title: "Everyone sees \"Protected\", even when it's set up",
+    title: 'Everyone sees "Protected", even when it\'s set up',
     body: "canViewSensitive() returns false until the site has real sign-in. Setting DATABASE_URL and SENSITIVE_VALUES_KEY alone changes nothing on the page. This is on purpose: the code fails closed. Until sign-in exists, keep the real values somewhere the right people can reach, such as a shared password manager.",
   },
   {
@@ -92,7 +92,7 @@ const gotchas = [
   {
     id: "access",
     title: "Setup needs Vercel and Neon access",
-    body: "Creating the table and setting the environment variables in production needs someone with access to the Neon project and the Vercel project. Without them the site still builds and runs. It just shows \"Protected\".",
+    body: 'Creating the table and setting the environment variables in production needs someone with access to the Neon project and the Vercel project. Without them the site still builds and runs. It just shows "Protected".',
   },
 ]
 
@@ -178,7 +178,9 @@ export default function DocumentationPage() {
             </p>
             <CodeBlock
               title=".env.local"
-              code={"DATABASE_URL=postgres://…\nSENSITIVE_VALUES_KEY=<the base64 key>"}
+              code={
+                "DATABASE_URL=postgres://…\nSENSITIVE_VALUES_KEY=<the base64 key>"
+              }
             />
           </Step>
           <Step n={4} title="Store each value">
@@ -210,8 +212,8 @@ export default function DocumentationPage() {
           <Step n={1} title="Name it in both lists">
             <p>
               Add the name to <code>SensitiveKey</code> in{" "}
-              <code>data/sensitive.ts</code> and to <code>ALLOWED_KEYS</code>{" "}
-              in <code>scripts/set-sensitive-value.mjs</code>.
+              <code>data/sensitive.ts</code> and to <code>ALLOWED_KEYS</code> in{" "}
+              <code>scripts/set-sensitive-value.mjs</code>.
             </p>
           </Step>
           <Step n={2} title="Store it">

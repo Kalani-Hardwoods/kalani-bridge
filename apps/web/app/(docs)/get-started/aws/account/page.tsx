@@ -26,11 +26,7 @@ import {
   ItemTitle,
 } from "@workspace/ui/components/item"
 import { Badge } from "@workspace/ui/components/badge"
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@workspace/ui/components/alert"
+import { Alert, AlertTitle } from "@workspace/ui/components/alert"
 import { Separator } from "@workspace/ui/components/separator"
 import Link from "next/link"
 import { Suspense } from "react"
@@ -61,47 +57,54 @@ export default function AwsAccountPage() {
         title="AWS account information"
         description="Fundamental information about the AWS account."
       />
-<Card className="border-border/60 bg-card/50">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <IconShieldCheck className="size-5 text-primary" />
-              Access portal
-            </CardTitle>
-            <CardDescription>
-              <b>Bookmark this link</b>. It is where people log in to reach the console.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-muted/30 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <code className="font-mono text-sm break-all text-foreground/90">
-                https://d-90667b0030.awsapps.com/start/#/
-              </code>
-              <CopyButton
-                text="https://d-90667b0030.awsapps.com/start/#/"
-                className="shrink-0"
-              />
-            </div>
-            <Separator className="bg-border/60" />
-            <Item className="p-0">
-              <ItemMedia variant="icon">
-                <IconUserShield className="size-5 text-primary" />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle className="flex items-center gap-2">
-                  super admin
-                  <Badge className="bg-primary/15 text-primary hover:bg-primary/15">
-                    AdministratorAccess
-                  </Badge>
-                </ItemTitle>
-                <ItemDescription>
-                  Use the SystemAdministrator role for day-to-day work. For more access, use the AdministratorAccess role, which is essentially the "super admin". <Link href="/get-started/aws/service-account" className="underline">
-                    <i>Need even more access?</i>
-                  </Link>
-                </ItemDescription>
-              </ItemContent>
-            </Item>
-          </CardContent>
-        </Card>
+      <Card className="border-border/60 bg-card/50">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <IconShieldCheck className="size-5 text-primary" />
+            Access portal
+          </CardTitle>
+          <CardDescription>
+            <b>Bookmark this link</b>. It is where people log in to reach the
+            console.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-muted/30 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <code className="font-mono text-sm break-all text-foreground/90">
+              https://d-90667b0030.awsapps.com/start/#/
+            </code>
+            <CopyButton
+              text="https://d-90667b0030.awsapps.com/start/#/"
+              className="shrink-0"
+            />
+          </div>
+          <Separator className="bg-border/60" />
+          <Item className="p-0">
+            <ItemMedia variant="icon">
+              <IconUserShield className="size-5 text-primary" />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle className="flex items-center gap-2">
+                super admin
+                <Badge className="bg-primary/15 text-primary hover:bg-primary/15">
+                  AdministratorAccess
+                </Badge>
+              </ItemTitle>
+              <ItemDescription>
+                Use the SystemAdministrator role for day-to-day work. For more
+                access, use the AdministratorAccess role, which is essentially
+                the &ldquo;super admin&rdquo;.{" "}
+                <Link
+                  href="/get-started/aws/service-account"
+                  className="underline"
+                >
+                  <i>Need even more access?</i>
+                </Link>
+              </ItemDescription>
+            </ItemContent>
+          </Item>
+        </CardContent>
+      </Card>
       <section className="grid gap-4 sm:grid-cols-2">
         {account.map((a) => (
           <Item key={a.label} variant="outline" className="border-border/60">
@@ -126,13 +129,16 @@ export default function AwsAccountPage() {
 
       <Alert className="border-primary/30 bg-primary/5">
         <IconMapPin className="size-4 text-primary" />
-        <AlertTitle>Always build in us-west-2. For more information, see <Link href="/get-started/hardening">cost efficiency</Link>.</AlertTitle>
+        <AlertTitle>
+          Always build in us-west-2. For more information, see{" "}
+          <Link href="/get-started/hardening">cost efficiency</Link>.
+        </AlertTitle>
       </Alert>
 
-        <LinkButton href="/get-started/aws/users" className="float-right">
-          Next: Adding people
-          <IconArrowRight className="size-4" />
-        </LinkButton>
+      <LinkButton href="/get-started/aws/users" className="float-right">
+        Next: Adding people
+        <IconArrowRight className="size-4" />
+      </LinkButton>
     </div>
   )
 }

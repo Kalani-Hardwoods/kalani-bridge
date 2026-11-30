@@ -222,7 +222,6 @@ export default function MonitoringPage() {
         </p>
       </section>
 
-
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <IconBell className="size-5 text-primary" />

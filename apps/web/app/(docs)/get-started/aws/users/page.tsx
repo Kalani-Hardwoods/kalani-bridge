@@ -112,9 +112,9 @@ export default function AwsUsersPage() {
           The five permission levels
         </h2>
         <p className="text-sm text-muted-foreground">
-          Listed from most to least access. Super admin is the AWS root user
-          and lives outside Identity Center; the other four are permission
-          sets you assign to people.
+          Listed from most to least access. Super admin is the AWS root user and
+          lives outside Identity Center; the other four are permission sets you
+          assign to people.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           {roles.map((r) => (
@@ -194,8 +194,7 @@ export default function AwsUsersPage() {
               <strong>akahione (312635943953)</strong>, then attach the single
               permission set that matches their job from the list above. Super
               admin can&apos;t be assigned here — it&apos;s the root email
-              sign-in. Resist
-              stacking multiple sets on one person.
+              sign-in. Resist stacking multiple sets on one person.
             </p>
           </Step>
           <Step n={4} title="Confirm the session duration">
@@ -217,7 +216,6 @@ export default function AwsUsersPage() {
           </Step>
         </Steps>
       </section>
-
 
       <section className="space-y-4">
         <h2 className="font-heading text-xl font-semibold">
