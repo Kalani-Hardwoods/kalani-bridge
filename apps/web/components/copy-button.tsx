@@ -8,9 +8,14 @@ import { Button } from "@workspace/ui/components/button"
 type CopyButtonProps = {
   text: string
   label?: string
+  className?: string
 }
 
-export function CopyButton({ text, label = "Copy to clipboard" }: CopyButtonProps) {
+export function CopyButton({
+  text,
+  label = "Copy to clipboard",
+  className,
+}: CopyButtonProps) {
   const [status, setStatus] = React.useState<"idle" | "copied" | "failed">(
     "idle"
   )
@@ -24,7 +29,12 @@ export function CopyButton({ text, label = "Copy to clipboard" }: CopyButtonProp
   }, [text])
 
   return (
-    <Button variant="outline" size="sm" onClick={onCopy}>
+    <Button
+      variant="outline"
+      size="sm"
+      className={className}
+      onClick={onCopy}
+    >
       {status === "copied" ? (
         <IconCheck className="size-4 text-primary" />
       ) : status === "failed" ? (

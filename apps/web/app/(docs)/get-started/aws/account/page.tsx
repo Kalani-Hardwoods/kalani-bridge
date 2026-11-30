@@ -1,7 +1,6 @@
 import {
   IconArrowRight,
   IconBuildingBank,
-  IconExternalLink,
   IconId,
   IconMail,
   IconMapPin,
@@ -11,6 +10,7 @@ import {
 
 import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
+import { CopyButton } from "@/components/copy-button"
 import {
   Card,
   CardContent,
@@ -31,7 +31,6 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@workspace/ui/components/alert"
-import { Button } from "@workspace/ui/components/button"
 import { Separator } from "@workspace/ui/components/separator"
 import Link from "next/link"
 
@@ -72,22 +71,10 @@ export default function AwsAccountPage() {
               <code className="font-mono text-sm break-all text-foreground/90">
                 https://d-90667b0030.awsapps.com/start/#/
               </code>
-              <Button
-                variant="outline"
-                size="sm"
+              <CopyButton
+                text="https://d-90667b0030.awsapps.com/start/#/"
                 className="shrink-0"
-                nativeButton={false}
-                render={
-                  <a
-                    href="https://d-90667b0030.awsapps.com/start/#/"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  />
-                }
-              >
-                Open portal
-                <IconExternalLink className="size-4" />
-              </Button>
+              />
             </div>
             <Separator className="bg-border/60" />
             <Item className="p-0">

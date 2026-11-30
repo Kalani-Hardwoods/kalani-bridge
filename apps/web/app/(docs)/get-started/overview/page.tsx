@@ -36,7 +36,7 @@ export default function OverviewPage() {
     <div className="space-y-10">
       <PageHeader
         icon={IconLayoutDashboard}
-        title="Welcome to the Kalani Bridge guide"
+        title="Welcome to the Kalani Bridge reference manual"
         description="This project uses AWS to bridge AppSheet and Shopify."
       />
 

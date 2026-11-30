@@ -4,6 +4,7 @@ import {
   IconInfoCircle,
   IconReceipt2,
   IconRocket,
+  IconShieldLock,
   IconTool,
   IconUserPlus,
   IconUsersGroup,
@@ -41,12 +42,23 @@ export const metadata = { title: "Adding people" }
 const roles = [
   {
     icon: IconCrown,
-    name: "Admins",
-    set: "super admin",
-    policy: "AdministratorAccess",
-    duration: "1 hour",
+    name: "Super admin",
+    set: "none — root email sign-in",
+    policy: "AWS account root user (unrestricted)",
+    badge: "Root user",
     tone: "destructive" as const,
-    who: "Break-glass only. Creating IAM roles, first-time deploys, anything this runbook marks as manual.",
+    who: "Not a permission set. Super admin means signing in to the AWS console with the account's root email and password. Root can do things no permission set can: closing the account, changing the root email, and restoring access if Identity Center breaks. Use it only for those tasks.",
+    keep: "1 person, with MFA on the root email",
+    wide: true,
+  },
+  {
+    icon: IconShieldLock,
+    name: "Admins",
+    set: "Admins",
+    policy: "AdministratorAccess",
+    badge: "1 hour session",
+    tone: "destructive" as const,
+    who: "The second-highest level, and the highest you can assign through Identity Center. Break-glass only: creating IAM roles, first-time deploys, anything this runbook marks as manual.",
     keep: "1–2 people max",
   },
   {
@@ -54,7 +66,7 @@ const roles = [
     name: "Bridge deployer",
     set: "KalaniBridgeDeployer",
     policy: "PowerUserAccess (no IAM write)",
-    duration: "4 hours",
+    badge: "4 hour session",
     tone: "primary" as const,
     who: "Ships changes to the bridge: updating Lambda code, redeploying API Gateway stages, editing EventBridge rules.",
     keep: "Whoever maintains the bridge",
@@ -64,7 +76,7 @@ const roles = [
     name: "Bridge operator",
     set: "KalaniBridgeOperator",
     policy: "Scoped read + operate",
-    duration: "8 hours",
+    badge: "8 hour session",
     tone: "primary" as const,
     who: "Day-to-day operations: reading CloudWatch logs, redriving the DLQ, re-running a failed event. No code changes.",
     keep: "On-call / support",
@@ -74,7 +86,7 @@ const roles = [
     name: "Billing viewer",
     set: "KalaniBillingViewer",
     policy: "Billing + ViewOnlyAccess",
-    duration: "8 hours",
+    badge: "8 hour session",
     tone: "muted" as const,
     who: "Read-only. Checking spend, budgets, and usage without touching any resource.",
     keep: "Anyone who watches cost",
@@ -97,13 +109,22 @@ export default function AwsUsersPage() {
 
       <section className="space-y-4">
         <h2 className="font-heading text-xl font-semibold">
-          The four permission sets
+          The five permission levels
         </h2>
+        <p className="text-sm text-muted-foreground">
+          Listed from most to least access. Super admin is the AWS root user
+          and lives outside Identity Center; the other four are permission
+          sets you assign to people.
+        </p>
         <div className="grid gap-4 sm:grid-cols-2">
           {roles.map((r) => (
             <Card
               key={r.name}
-              className="flex flex-col border-border/60 bg-card/50"
+              className={
+                r.wide
+                  ? "flex flex-col border-border/60 bg-card/50 sm:col-span-2"
+                  : "flex flex-col border-border/60 bg-card/50"
+              }
             >
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -122,7 +143,7 @@ export default function AwsUsersPage() {
                     variant="outline"
                     className="font-mono text-[10px] text-muted-foreground"
                   >
-                    {r.duration} session
+                    {r.badge}
                   </Badge>
                 </div>
                 <CardTitle className="pt-2 text-base">{r.name}</CardTitle>
@@ -171,7 +192,9 @@ export default function AwsUsersPage() {
             <p>
               Under <strong>AWS accounts</strong>, select{" "}
               <strong>akahione (312635943953)</strong>, then attach the single
-              permission set that matches their job from the table above. Resist
+              permission set that matches their job from the list above. Super
+              admin can&apos;t be assigned here — it&apos;s the root email
+              sign-in. Resist
               stacking multiple sets on one person.
             </p>
           </Step>
@@ -214,15 +237,6 @@ export default function AwsUsersPage() {
             </TableHeader>
             <TableBody>
               <TableRow className="border-border/50">
-                <TableCell>Username</TableCell>
-                <TableCell className="text-muted-foreground">
-                  first.last
-                </TableCell>
-                <TableCell className="hidden font-mono text-xs sm:table-cell">
-                  nate.bass
-                </TableCell>
-              </TableRow>
-              <TableRow className="border-border/50">
                 <TableCell>Permission set</TableCell>
                 <TableCell className="text-muted-foreground">
                   Kalani + purpose (PascalCase)
@@ -262,7 +276,8 @@ export default function AwsUsersPage() {
           In Identity Center, a &quot;role&quot; is a{" "}
           <strong>permission set</strong> assigned to a user for the akahione
           account. Grant the narrowest set that lets someone do their job; reach
-          for <em>Admins</em> only when a task truly needs it.
+          for <em>Admins</em> only when a task truly needs it, and sign in as
+          root (super admin) only for the few tasks that require it.
         </AlertDescription>
       </Alert>
 
