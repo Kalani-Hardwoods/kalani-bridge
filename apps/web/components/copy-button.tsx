@@ -3,6 +3,7 @@
 import * as React from "react"
 import { IconCheck, IconCopy, IconX } from "@tabler/icons-react"
 
+import { cn } from "@workspace/ui/lib/utils"
 import { Button } from "@workspace/ui/components/button"
 import { COPY_ROOT_ATTR } from "@/lib/copy-root"
 import { htmlToMarkdown } from "@/lib/html-to-markdown"
@@ -35,7 +36,12 @@ export function CopyButton({
   }, [text, getText])
 
   return (
-    <Button variant="outline" size="sm" className={className} onClick={onCopy}>
+    <Button
+      variant="outline"
+      size="sm"
+      className={cn("text-muted-foreground", className)}
+      onClick={onCopy}
+    >
       {status === "copied" ? (
         <IconCheck className="size-4 text-primary" />
       ) : status === "failed" ? (
