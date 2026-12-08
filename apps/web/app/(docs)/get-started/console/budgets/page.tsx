@@ -23,7 +23,7 @@ export default function ConsoleBudgetsPage() {
       <PageHeader
         eyebrow="Console reference"
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "Monitoring", href: "/get-started/monitoring#budget" },
           { title: "Change a budget" },
         ]}

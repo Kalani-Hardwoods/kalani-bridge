@@ -20,6 +20,12 @@ import { findPost } from "@/lib/posts"
 
 export function DocsBreadcrumbPage() {
   const pathname = usePathname()
+  // The overview is the landing page of the whole get-started guide, so the
+  // toolbar names the guide rather than the page.
+  if (pathname === "/get-started/overview") {
+    return <BreadcrumbPage>Get started</BreadcrumbPage>
+  }
+
   const current = findNav(pathname) ?? findPost(pathname)
 
   return <BreadcrumbPage>{current?.title ?? "Page"}</BreadcrumbPage>

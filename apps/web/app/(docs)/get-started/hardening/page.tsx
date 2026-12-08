@@ -201,7 +201,7 @@ export default function HardeningPage() {
         eyebrow="Maintenance"
         icon={IconAlertTriangle}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "Gotchas" },
         ]}
         title="The traps in this design"
@@ -286,7 +286,7 @@ export default function HardeningPage() {
                   <span className="font-medium">{g.title}</span>
                 </span>
               </AccordionTrigger>
-              <AccordionContent>
+              <AccordionContent keepMounted>
                 <div className="space-y-3">
                   <div>
                     <div className="mb-1 text-xs font-medium tracking-wide text-destructive uppercase">

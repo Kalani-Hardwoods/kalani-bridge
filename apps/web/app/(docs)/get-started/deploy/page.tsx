@@ -91,7 +91,7 @@ export default function DeployIndexPage() {
         eyebrow="Deploy the bridge"
         icon={IconServer2}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "What to build" },
         ]}
         title="Everything to build, in order"

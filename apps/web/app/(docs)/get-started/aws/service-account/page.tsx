@@ -70,7 +70,7 @@ export default function ServiceAccountPage() {
         eyebrow="AWS foundation"
         icon={IconKey}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "Budget monitor role" },
         ]}
         title="The one read-only robot"
@@ -138,7 +138,7 @@ export default function ServiceAccountPage() {
             <TabsTrigger value="keys">Static keys (fallback)</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="role" className="mt-6">
+          <TabsContent keepMounted value="role" className="mt-6">
             <Steps>
               <Step n={1} title="Create the customer-managed policy">
                 <p>
@@ -175,7 +175,7 @@ export default function ServiceAccountPage() {
             </Steps>
           </TabsContent>
 
-          <TabsContent value="keys" className="mt-6">
+          <TabsContent keepMounted value="keys" className="mt-6">
             <Alert className="mb-6 border-destructive/30 bg-destructive/5">
               <IconAlertTriangle className="size-4 text-destructive" />
               <AlertTitle>Only if the site runs outside AWS</AlertTitle>

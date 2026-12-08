@@ -72,7 +72,7 @@ export default function EventBridgePage() {
         eyebrow="Deploy the bridge"
         icon={IconArrowsSplit}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "What to build", href: "/get-started/deploy" },
           { title: "EventBridge" },
         ]}

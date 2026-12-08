@@ -1,3 +1,5 @@
+import { llmsSections } from "@/lib/nav"
+
 // Plain-text (Markdown) versions of the runbook's "start here" material, served
 // to agents at /llms.txt, /llms-full.txt and /llms/<slug>.md. The wording
 // matches what used to be the Overview, Architecture and Leaving WebhookRelay
@@ -243,6 +245,15 @@ ${llmsDocs
   )
   .join("\n")}
 - [Full documentation](/llms-full.txt): All of the above in a single file
+
+## Runbook sections
+
+${llmsSections
+  .map(
+    (section) =>
+      `- [${section.label}](${llmsDocPath(section.slug)}): ${section.description ?? ""}`
+  )
+  .join("\n")}
 
 ## Optional
 

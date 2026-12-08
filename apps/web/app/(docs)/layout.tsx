@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { IconArrowUpRight, IconTree } from "@tabler/icons-react"
+import { IconArrowUpRight } from "@tabler/icons-react"
 
+import { BridgeLogo } from "@/components/bridge-logo"
 import {
   Sidebar,
   SidebarContent,
@@ -36,12 +37,10 @@ export default function DocsLayout({
         <Sidebar variant="inset" className="border-border/60">
           <SidebarHeader>
             <Link href="/" className="flex items-center gap-2.5 px-2 py-1.5">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-                <IconTree className="size-5" />
-              </div>
+              <BridgeLogo />
               <div className="flex flex-col leading-tight">
                 <span className="font-heading text-sm font-semibold">
-                  AppSheet to Shopify
+                  Kalani Bridge
                 </span>
                 <span className="text-xs text-muted-foreground">
                   Get started
@@ -73,8 +72,8 @@ export default function DocsLayout({
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem className="hidden sm:block">
-                  <BreadcrumbLink render={<Link href="/" />}>
-                    Guides
+                  <BreadcrumbLink render={<Link href="/#guides" />}>
+                    All guides
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator className="hidden sm:block" />
@@ -90,7 +89,10 @@ export default function DocsLayout({
               us-west-2 · akahione
             </Badge>
           </header>
-          <div className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8">
+          <div
+            data-copy-root
+            className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8"
+          >
             {children}
           </div>
         </SidebarInset>

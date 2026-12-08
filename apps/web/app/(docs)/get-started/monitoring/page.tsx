@@ -148,7 +148,7 @@ export default function MonitoringPage() {
         eyebrow="Maintenance"
         icon={IconActivityHeartbeat}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "Monitoring" },
         ]}
         title="How you find out something broke"

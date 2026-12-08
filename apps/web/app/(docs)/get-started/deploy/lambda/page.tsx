@@ -143,7 +143,7 @@ export default function LambdaPage() {
         eyebrow="Deploy the bridge"
         icon={IconFunction}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "What to build", href: "/get-started/deploy" },
           { title: "Lambda" },
         ]}
@@ -205,14 +205,14 @@ export default function LambdaPage() {
               product.deleted
             </TabsTrigger>
           </TabsList>
-          <TabsContent value="create" className="mt-4">
+          <TabsContent keepMounted value="create" className="mt-4">
             <CodeBlock
               language="ts"
               title="board-created.ts"
               code={createHandler}
             />
           </TabsContent>
-          <TabsContent value="delete" className="mt-4">
+          <TabsContent keepMounted value="delete" className="mt-4">
             <CodeBlock
               language="ts"
               title="product-deleted.ts"

@@ -103,7 +103,7 @@ export default function DocumentationPage() {
         eyebrow="Maintenance"
         icon={IconFileText}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "Documentation" },
         ]}
         title="Keeping sensitive values out of the docs"
@@ -238,7 +238,7 @@ export default function DocumentationPage() {
               <AccordionTrigger>
                 <span className="font-medium">{g.title}</span>
               </AccordionTrigger>
-              <AccordionContent>
+              <AccordionContent keepMounted>
                 <p>{g.body}</p>
               </AccordionContent>
             </AccordionItem>

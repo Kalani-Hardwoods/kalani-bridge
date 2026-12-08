@@ -51,7 +51,7 @@ export default function AwsAccountPage() {
         eyebrow="AWS foundation"
         icon={IconBuildingBank}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "Account information" },
         ]}
         title="AWS account information"

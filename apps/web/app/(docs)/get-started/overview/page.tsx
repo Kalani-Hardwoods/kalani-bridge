@@ -6,9 +6,9 @@ import {
 } from "@tabler/icons-react"
 
 import { PageHeader } from "@/components/page-header"
-import { CopyButton } from "@/components/copy-button"
 import { LinkButton } from "@/components/link-button"
-import { llmsDocPath, llmsDocs, llmsFullTxt } from "@/lib/llms"
+import { llmsDocPath, llmsFullTxt } from "@/lib/llms"
+import { llmsSections } from "@/lib/nav"
 
 export const metadata = { title: "Overview" }
 
@@ -17,17 +17,17 @@ const endpoints = [
     href: "/llms.txt",
     type: "text/plain",
     description:
-      "The index. A short summary of the project and a list of links to every document below.",
+      "The index. A short summary of the Kalani Bridge project and a list of links to every guide.",
   },
   {
     href: "/llms-full.txt",
     type: "text/plain",
-    description: "Every document in one response, for loading it all at once.",
+    description: "All guides for the Kalani Bridge project in one response.",
   },
-  ...llmsDocs.map((doc) => ({
-    href: llmsDocPath(doc.slug),
+  ...llmsSections.map((section) => ({
+    href: llmsDocPath(section.slug),
     type: "text/markdown",
-    description: `${doc.title}: ${doc.description}`,
+    description: `${section.label}: every page in the section in one file. ${section.description ?? ""}`,
   })),
 ]
 
@@ -35,13 +35,32 @@ export default function OverviewPage() {
   return (
     <div className="space-y-10">
       <PageHeader
+        eyebrow="Overview"
         icon={IconLayoutDashboard}
-        title="Welcome to the Kalani Bridge reference manual"
-        description="This project uses AWS to bridge AppSheet and Shopify."
+        title="Get started"
+        copyText={llmsFullTxt}
+        description={
+          <>
+            This project uses AWS to bridge an AppSheet app to a Shopify
+            e-commerce store.
+            <br />
+            <br />
+            <i>
+              Use the &quot;Copy to clipboard&quot; button to copy information
+              for use with AI agents.
+            </i>
+          </>
+        }
       />
-
       <section className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-        <CopyButton text={llmsFullTxt} />
+        <h2 className="font-heading text-xl font-semibold text-foreground">
+          Setup
+        </h2>
+        <ol>
+          <li className="list-decimal">Get setup with AWS</li>
+        </ol>
+      </section>
+      <section className="space-y-4 text-sm leading-relaxed text-muted-foreground">
         <h2 className="font-heading text-xl font-semibold text-foreground">
           What is llms.txt?
         </h2>
@@ -55,8 +74,8 @@ export default function OverviewPage() {
           is a proposed convention for a Markdown file at the root of a site. It
           starts with the project name and a one-line summary, then lists links
           to the documents that matter, each with a short description. An AI
-          assistant, or a person, can fetch one plain-text file and see what is
-          available without parsing the site&apos;s HTML.
+          agent can use this see what is available without parsing the
+          site&apos;s HTML.
         </p>
         <p>
           <code className="font-mono text-foreground">/llms.txt</code> is the
@@ -66,7 +85,6 @@ export default function OverviewPage() {
           its own as a <code className="font-mono">.md</code> file.
         </p>
       </section>
-
       <section className="space-y-4">
         <h2 className="font-heading text-xl font-semibold">Endpoints</h2>
         <ul className="divide-y divide-border/60 rounded-xl border border-border/60">

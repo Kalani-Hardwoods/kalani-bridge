@@ -15,6 +15,7 @@
     "@neondatabase/serverless": "^1.2.2",
     "@tabler/icons-react": "^3.55.0",
     "@workspace/ui": "workspace:*",
+    "linkedom": "^0.18.15",
     "next": "16.5.0",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",

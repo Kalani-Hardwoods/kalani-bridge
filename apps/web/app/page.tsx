@@ -1,5 +1,6 @@
-import { IconArrowRight, IconMapPin, IconTree } from "@tabler/icons-react"
+import { IconArrowRight, IconMapPin } from "@tabler/icons-react"
 
+import { BridgeLogo } from "@/components/bridge-logo"
 import { LinkButton } from "@/components/link-button"
 import { GuidesList } from "@/components/guides-list"
 import { Badge } from "@workspace/ui/components/badge"
@@ -19,11 +20,9 @@ export default function LandingPage() {
         />
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <IconTree className="size-5" />
-            </div>
+            <BridgeLogo />
             <span className="font-heading text-lg font-semibold">
-              AppSheet to Shopify
+              Kalani Bridge
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -50,10 +49,14 @@ export default function LandingPage() {
             <span className="text-primary">hardwood inventory</span> in sync.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
-            A guide for syncing AppSheet with the Shopify eCommerce store.
+            A reference manual for the Kalani Bridge project. It syncs AppSheet
+            with the Shopify eCommerce store using AWS.
           </p>
         </section>
-        <section className="mx-auto w-full max-w-6xl px-6 pt-4 pb-24">
+        <section
+          id="guides"
+          className="mx-auto w-full max-w-6xl scroll-mt-6 px-6 pt-4 pb-24"
+        >
           <div className="max-w-3xl">
             <GuidesList />
           </div>

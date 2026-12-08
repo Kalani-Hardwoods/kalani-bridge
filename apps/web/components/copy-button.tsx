@@ -4,15 +4,21 @@ import * as React from "react"
 import { IconCheck, IconCopy, IconX } from "@tabler/icons-react"
 
 import { Button } from "@workspace/ui/components/button"
+import { COPY_ROOT_ATTR } from "@/lib/copy-root"
+import { htmlToMarkdown } from "@/lib/html-to-markdown"
 
 type CopyButtonProps = {
-  text: string
+  /** Fixed text to copy. */
+  text?: string
+  /** Builds the text at click time; used when `text` is not given. */
+  getText?: () => string
   label?: string
   className?: string
 }
 
 export function CopyButton({
   text,
+  getText,
   label = "Copy to clipboard",
   className,
 }: CopyButtonProps) {
@@ -21,12 +27,12 @@ export function CopyButton({
   )
 
   const onCopy = React.useCallback(() => {
-    navigator.clipboard
-      .writeText(text)
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(text ?? getText?.() ?? ""))
       .then(() => setStatus("copied"))
       .catch(() => setStatus("failed"))
       .finally(() => window.setTimeout(() => setStatus("idle"), 1600))
-  }, [text])
+  }, [text, getText])
 
   return (
     <Button variant="outline" size="sm" className={className} onClick={onCopy}>
@@ -44,4 +50,15 @@ export function CopyButton({
           : label}
     </Button>
   )
+}
+
+/** Copies the current docs page, as Markdown, to the clipboard. */
+export function CopyPageButton({ className }: { className?: string }) {
+  const getText = React.useCallback(() => {
+    const root = document.querySelector(`[${COPY_ROOT_ATTR}]`)
+    if (!root) throw new Error("No page content to copy")
+    return htmlToMarkdown(root, window.location.href)
+  }, [])
+
+  return <CopyButton getText={getText} className={className} />
 }

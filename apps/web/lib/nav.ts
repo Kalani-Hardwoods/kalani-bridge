@@ -1,5 +1,4 @@
 import type { Icon } from "@tabler/icons-react"
-import type { Route } from "next"
 import {
   IconActivityHeartbeat,
   IconAlertTriangle,
@@ -16,6 +15,7 @@ import {
   IconShieldLock,
   IconUsersGroup,
 } from "@tabler/icons-react"
+import type { Route } from "next"
 
 export type NavItem = {
   title: string
@@ -27,6 +27,10 @@ export type NavItem = {
 export type NavSection = {
   /** Omit to render the group without a heading. */
   label?: string
+  /** One line describing the section, shown on the overview. */
+  description?: string
+  /** Serves every page in the section as one file at /llms/<slug>.md. */
+  slug?: string
   items: NavItem[]
 }
 
@@ -43,6 +47,9 @@ export const nav: NavSection[] = [
   },
   {
     label: "AWS foundation",
+    slug: "aws-foundation",
+    description:
+      "The AWS account, the people who can sign in to it, and the one read-only robot.",
     items: [
       {
         title: "Account information",
@@ -66,6 +73,9 @@ export const nav: NavSection[] = [
   },
   {
     label: "Deploy the bridge",
+    slug: "deploy-the-bridge",
+    description:
+      "Every AWS service in the bridge, built by hand in the console, in order.",
     items: [
       {
         title: "What to build",
@@ -113,6 +123,9 @@ export const nav: NavSection[] = [
   },
   {
     label: "Maintenance",
+    slug: "maintenance",
+    description:
+      "Keeping the bridge healthy: known traps, alarms and spend, and how secrets stay out of the docs.",
     items: [
       {
         title: "Gotchas",
@@ -135,6 +148,12 @@ export const nav: NavSection[] = [
     ],
   },
 ]
+
+/** The sections served as combined Markdown files. */
+export const llmsSections = nav.filter(
+  (section): section is NavSection & { label: string; slug: string } =>
+    Boolean(section.label && section.slug)
+)
 
 export const flatNav: NavItem[] = nav.flatMap((section) => section.items)
 

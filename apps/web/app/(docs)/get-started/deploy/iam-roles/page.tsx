@@ -197,7 +197,7 @@ export default function IamRolesPage() {
         eyebrow="Deploy the bridge"
         icon={IconShieldLock}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "What to build", href: "/get-started/deploy" },
           { title: "IAM roles" },
         ]}
@@ -242,7 +242,12 @@ export default function IamRolesPage() {
           ))}
         </TabsList>
         {roles.map((r) => (
-          <TabsContent key={r.value} value={r.value} className="mt-6 space-y-5">
+          <TabsContent
+            keepMounted
+            key={r.value}
+            value={r.value}
+            className="mt-6 space-y-5"
+          >
             <div className="flex flex-wrap items-center gap-3">
               <Badge className="bg-primary/15 font-mono text-primary hover:bg-primary/15">
                 {r.name}

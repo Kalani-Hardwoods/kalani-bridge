@@ -4,9 +4,9 @@ import {
   IconLock,
   IconMail,
   IconShieldLock,
-  IconTree,
 } from "@tabler/icons-react"
 
+import { BridgeLogo } from "@/components/bridge-logo"
 import { Button } from "@workspace/ui/components/button"
 import { Input } from "@workspace/ui/components/input"
 import { Badge } from "@workspace/ui/components/badge"
@@ -40,9 +40,7 @@ export default function LoginPage() {
         />
         <div className="relative flex h-full flex-col justify-between p-12">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <IconTree className="size-5" />
-            </div>
+            <BridgeLogo />
             <span className="font-heading text-lg font-semibold text-foreground">
               Kalani Bridge
             </span>
@@ -67,9 +65,7 @@ export default function LoginPage() {
         <div className="w-full max-w-sm space-y-8">
           <div className="lg:hidden">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <IconTree className="size-5" />
-              </div>
+              <BridgeLogo />
               <span className="font-heading text-lg font-semibold">
                 Kalani Bridge
               </span>

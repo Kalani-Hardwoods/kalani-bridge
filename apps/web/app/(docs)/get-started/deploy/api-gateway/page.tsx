@@ -130,7 +130,7 @@ export default function ApiGatewayPage() {
         eyebrow="Deploy the bridge"
         icon={IconApi}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "What to build", href: "/get-started/deploy" },
           { title: "API Gateway" },
         ]}
@@ -205,7 +205,7 @@ export default function ApiGatewayPage() {
             <TabsTrigger value="delete">Delete · verifier Lambda</TabsTrigger>
             <TabsTrigger value="create">Create · direct to bus</TabsTrigger>
           </TabsList>
-          <TabsContent value="delete" className="mt-4 space-y-4">
+          <TabsContent keepMounted value="delete" className="mt-4 space-y-4">
             <p className="text-sm text-muted-foreground">
               <code>POST /hooks/product-deleted</code> →{" "}
               <code>kalani-bridge-verify</code> (Lambda proxy, payload format
@@ -221,7 +221,7 @@ export default function ApiGatewayPage() {
               code={verifierSketch}
             />
           </TabsContent>
-          <TabsContent value="create" className="mt-4 space-y-4">
+          <TabsContent keepMounted value="create" className="mt-4 space-y-4">
             <p className="text-sm text-muted-foreground">
               The create route needs no code: API Gateway calls{" "}
               <code>EventBridge:PutEvents</code> directly using the{" "}

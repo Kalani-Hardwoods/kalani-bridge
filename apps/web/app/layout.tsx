@@ -7,7 +7,7 @@ import { cn } from "@workspace/ui/lib/utils"
 
 export const metadata: Metadata = {
   title: {
-    default: "AppSheet to Shopify",
+    default: "AppSheet to Shopify reference manual",
     template: "%s",
   },
   description:

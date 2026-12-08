@@ -34,6 +34,8 @@ export function CodeBlock({
 
   return (
     <div
+      data-md-code
+      data-language={shell ? "sh" : language}
       className={cn(
         "group relative overflow-hidden rounded-xl border border-border/70 bg-card/60 shadow-sm backdrop-blur",
         className

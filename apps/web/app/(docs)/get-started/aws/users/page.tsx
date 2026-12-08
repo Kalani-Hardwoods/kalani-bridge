@@ -100,7 +100,7 @@ export default function AwsUsersPage() {
         eyebrow="AWS foundation"
         icon={IconUsersGroup}
         crumbs={[
-          { title: "Runbook", href: "/get-started/overview" },
+          { title: "Get started", href: "/get-started/overview" },
           { title: "Adding people" },
         ]}
         title="Adding people to the AWS organization"
