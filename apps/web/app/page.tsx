@@ -22,7 +22,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-2.5">
             <BridgeLogo />
             <span className="font-heading text-lg font-semibold">
-              Kalani Bridge
+              Kalani Bridge — AppSheet to Shopify
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -49,14 +49,16 @@ export default function LandingPage() {
             <span className="text-primary">hardwood inventory</span> in sync.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
-            A reference manual for the Kalani Bridge project. It syncs AppSheet
-            with the Shopify eCommerce store using AWS.
+            Use AWS to sync AppSheet with the Shopify e-commerce store.
           </p>
         </section>
         <section
           id="guides"
           className="mx-auto w-full max-w-6xl scroll-mt-6 px-6 pt-4 pb-24"
         >
+          <h2 className="pb-4 font-heading text-xl font-semibold text-foreground">
+            Reference manual
+          </h2>
           <div className="max-w-3xl">
             <GuidesList />
           </div>

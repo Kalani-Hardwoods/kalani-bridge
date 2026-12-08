@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { IconArrowUpRight } from "@tabler/icons-react"
+import { IconArrowUpRight, IconBuildingBridge } from "@tabler/icons-react"
 
 import { BridgeLogo } from "@/components/bridge-logo"
 import {
@@ -37,7 +37,7 @@ export default function DocsLayout({
         <Sidebar variant="inset" className="border-border/60">
           <SidebarHeader>
             <Link href="/" className="flex items-center gap-2.5 px-2 py-1.5">
-              <BridgeLogo />
+              <IconBuildingBridge />
               <div className="flex flex-col leading-tight">
                 <span className="font-heading text-sm font-semibold">
                   Kalani Bridge
