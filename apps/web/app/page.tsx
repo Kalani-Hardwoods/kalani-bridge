@@ -3,7 +3,7 @@ import { IconArrowRight, IconMapPin } from "@tabler/icons-react"
 import { BridgeLogo } from "@/components/bridge-logo"
 import { LinkButton } from "@/components/link-button"
 import { GuidesList } from "@/components/guides-list"
-import { Badge } from "@workspace/ui/components/badge"
+import { AwsPortalBadge } from "@/components/aws-portal-badge"
 
 export default function LandingPage() {
   return (
@@ -28,13 +28,10 @@ export default function LandingPage() {
         </header>
 
         <section className="mx-auto w-full max-w-6xl px-6 pt-12 pb-16 sm:pt-20 sm:pb-24">
-          <Badge
-            variant="outline"
-            className="mb-6 gap-1.5 border-primary/30 bg-primary/5 py-1 text-brand"
-          >
+          <AwsPortalBadge className="mb-6 gap-1.5 border-primary/30 bg-primary/5 py-1 text-brand">
             <IconMapPin className="size-3.5" />
             Waimānalo, Hawaiʻi · us-west-2
-          </Badge>
+          </AwsPortalBadge>
           <h1 className="max-w-4xl font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             The webhooks that keep{" "}
             <span className="text-brand">hardwood inventory</span> in sync.

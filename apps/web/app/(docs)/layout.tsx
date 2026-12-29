@@ -13,7 +13,7 @@ import {
   SidebarTrigger,
 } from "@workspace/ui/components/sidebar"
 import { Separator } from "@workspace/ui/components/separator"
-import { Badge } from "@workspace/ui/components/badge"
+import { AwsPortalBadge } from "@/components/aws-portal-badge"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -86,12 +86,9 @@ export default function DocsLayout({
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>
-            <Badge
-              variant="outline"
-              className="ml-auto hidden border-primary/30 bg-primary/5 font-mono text-[10px] text-brand md:inline-flex"
-            >
+            <AwsPortalBadge className="ml-auto hidden border-primary/30 bg-primary/5 font-mono text-[10px] text-brand md:inline-flex">
               us-west-2 · akahione
-            </Badge>
+            </AwsPortalBadge>
           </header>
           <div
             data-copy-root
