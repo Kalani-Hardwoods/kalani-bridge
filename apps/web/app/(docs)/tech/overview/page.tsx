@@ -71,7 +71,7 @@ export default function OverviewPage() {
         </p>
       </section>
 
-      <section className="space-y-6 [&_p_a]:font-medium [&_p_a]:text-primary [&_p_a]:underline [&_p_a]:underline-offset-4">
+      <section className="space-y-6 [&_p_a]:font-medium [&_p_a]:text-brand [&_p_a]:underline [&_p_a]:underline-offset-4">
         <h2 className="font-heading text-xl font-semibold">Setup</h2>
         <Steps>
           <Step n={1} title="Confirm your AWS account and region">
@@ -156,7 +156,7 @@ export default function OverviewPage() {
         <p>
           <a
             href="https://llmstxt.org"
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="font-medium text-brand underline-offset-4 hover:underline"
           >
             llms.txt
           </a>{" "}
@@ -179,12 +179,12 @@ export default function OverviewPage() {
         <ul className="divide-y divide-border/60 rounded-xl border border-border/60">
           {endpoints.map((e) => (
             <li key={e.href} className="flex items-start gap-3 p-4">
-              <IconFileText className="mt-0.5 size-4 shrink-0 text-primary" />
+              <IconFileText className="mt-0.5 size-4 shrink-0 text-brand" />
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={e.href}
-                    className="font-mono text-sm font-medium text-primary underline-offset-4 hover:underline"
+                    className="font-mono text-sm font-medium text-brand underline-offset-4 hover:underline"
                   >
                     {e.href}
                   </a>

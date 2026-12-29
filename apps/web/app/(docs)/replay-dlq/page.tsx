@@ -60,7 +60,7 @@ export default function ReplayDlqPage() {
               AppSheet API returned 401 — the key was rotated or revoked. See{" "}
               <Link
                 href="/rotate-appsheet-key"
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="font-medium text-brand underline-offset-4 hover:underline"
               >
                 Rotating the AppSheet access key
               </Link>
@@ -81,7 +81,7 @@ export default function ReplayDlqPage() {
             Use the replay script from the{" "}
             <Link
               href="/tech/deploy/dlq"
-              className="font-medium text-primary underline-offset-4 hover:underline"
+              className="font-medium text-brand underline-offset-4 hover:underline"
             >
               dead-letter queue guide
             </Link>

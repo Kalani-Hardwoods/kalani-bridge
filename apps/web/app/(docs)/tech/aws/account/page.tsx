@@ -60,7 +60,7 @@ export default function AwsAccountPage() {
       <Card className="border-border/60 bg-card/50">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <IconShieldCheck className="size-5 text-primary" />
+            <IconShieldCheck className="size-5 text-brand" />
             Access portal
           </CardTitle>
           <CardDescription>
@@ -81,12 +81,12 @@ export default function AwsAccountPage() {
           <Separator className="bg-border/60" />
           <Item className="p-0">
             <ItemMedia variant="icon">
-              <IconUserShield className="size-5 text-primary" />
+              <IconUserShield className="size-5 text-brand" />
             </ItemMedia>
             <ItemContent>
               <ItemTitle className="flex items-center gap-2">
                 super admin
-                <Badge className="bg-primary/15 text-primary hover:bg-primary/15">
+                <Badge className="bg-primary/15 text-brand hover:bg-primary/15">
                   AdministratorAccess
                 </Badge>
               </ItemTitle>
@@ -126,7 +126,7 @@ export default function AwsAccountPage() {
       </section>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconMapPin className="size-4 text-primary" />
+        <IconMapPin className="size-4 text-brand" />
         <AlertTitle>
           Always build in us-west-2. For more information, see{" "}
           <Link href="/tech/hardening">cost efficiency</Link>.

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { IconArrowUpRight, IconBuildingBridge } from "@tabler/icons-react"
+import { IconArrowUpRight } from "@tabler/icons-react"
 
 import { BridgeLogo } from "@/components/bridge-logo"
 import {
@@ -33,12 +33,15 @@ export default function DocsLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="dark min-h-svh bg-background text-foreground">
+    <div className="min-h-svh">
       <SidebarProvider>
-        <Sidebar variant="inset" className="border-border/60">
+        <Sidebar
+          variant="inset"
+          className="border-border/60 brand-wash [&_[data-slot=sidebar-inner]]:bg-transparent"
+        >
           <SidebarHeader>
             <Link href="/" className="flex items-center gap-2.5 px-2 py-1.5">
-              <IconBuildingBridge />
+              <BridgeLogo variant="mark" className="size-8" />
               <div className="flex flex-col leading-tight">
                 <span className="font-heading text-sm font-semibold">
                   Kalani Bridge
@@ -63,7 +66,7 @@ export default function DocsLayout({
           </SidebarFooter>
           <SidebarRail />
         </Sidebar>
-        <SidebarInset className="bg-background">
+        <SidebarInset className="min-w-0 bg-background">
           <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border/60 bg-background/80 px-4 backdrop-blur">
             <SidebarTrigger className="-ml-1" />
             <Separator
@@ -85,7 +88,7 @@ export default function DocsLayout({
             </Breadcrumb>
             <Badge
               variant="outline"
-              className="ml-auto hidden border-primary/30 bg-primary/5 font-mono text-[10px] text-primary md:inline-flex"
+              className="ml-auto hidden border-primary/30 bg-primary/5 font-mono text-[10px] text-brand md:inline-flex"
             >
               us-west-2 · akahione
             </Badge>

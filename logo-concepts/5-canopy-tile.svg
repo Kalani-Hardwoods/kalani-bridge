@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>Kalani Bridge — Canopy</title>
+  <rect width="100" height="100" rx="23" fill="#733E0A"/>
+  <g fill="#FEF9E6" transform="translate(8 8) scale(.84) translate(0 10)">
+    <path d="M1 29Q1 19 10 18Q11 11 21 12C26 3 39 7 40 16Q48 16 46 25Q37 25 29 29Q23 33 22 41C21 57 21 64 31 71Q15 67 3 73C13 64 14 53 12 38Q11 30 2 29ZM12 23Q17 26 18 32Q22 25 33 21Q23 21 19 25Z"/>
+    <path transform="translate(100 0) scale(-1 1)" d="M1 29Q1 19 10 18Q11 11 21 12C26 3 39 7 40 16Q48 16 46 25Q37 25 29 29Q23 33 22 41C21 57 21 64 31 71Q15 67 3 73C13 64 14 53 12 38Q11 30 2 29ZM12 23Q17 26 18 32Q22 25 33 21Q23 21 19 25Z"/>
+    <g fill="none" stroke="#FEF9E6" stroke-linecap="round">
+      <path d="M18 37Q50 62 82 37" stroke-width="5"/>
+      <path d="M34 47V63M50 50V65M66 47V63" stroke-width="4"/>
+      <path d="M18 58Q50 71 82 58" stroke-width="7"/>
+    </g>
+  </g>
+</svg>

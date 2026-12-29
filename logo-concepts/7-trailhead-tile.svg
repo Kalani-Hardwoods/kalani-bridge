@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>Kalani Bridge — Trailhead</title>
+  <rect width="100" height="100" rx="23" fill="#1D161E"/>
+  <g fill="#FEF9E6" transform="translate(8 8) scale(.84)">
+    <path d="M1 80Q12 65 8 37L1 24Q8 25 12 31Q11 19 6 14Q14 13 18 19C20 7 33 3 46 6Q46 16 35 18Q23 20 19 31Q26 26 33 27Q16 38 18 56L20 71ZM25 20Q30 14 39 10Q28 12 25 20Z"/>
+    <path transform="translate(100 0) scale(-1 1)" d="M1 80Q12 65 8 37L1 24Q8 25 12 31Q11 19 6 14Q14 13 18 19C20 7 33 3 46 6Q46 16 35 18Q23 20 19 31Q26 26 33 27Q16 38 18 56L20 71ZM25 20Q30 14 39 10Q28 12 25 20Z"/>
+    <circle cx="50" cy="27" r="8" fill="#F0B100"/>
+    <g fill="none" stroke="#FEF9E6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M14 40Q36 59 42 40V53L28 91M86 40Q64 59 58 40V53L72 91" stroke-width="4"/>
+      <path d="M24 47L29 88M34 48L36 69M76 47L71 88M66 48L64 69" stroke-width="3.5"/>
+    </g>
+    <path d="M40 52H60L62 56H38ZM37 60H63L66 65H34ZM32 70H68L71 77H29ZM26 83H74L79 94H21Z" fill="#F0B100"/>
+    <path d="M4 86L23 79L20 85L10 89ZM96 86L77 79L80 85L90 89Z"/>
+  </g>
+</svg>

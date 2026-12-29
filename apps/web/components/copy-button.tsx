@@ -43,7 +43,7 @@ export function CopyButton({
       onClick={onCopy}
     >
       {status === "copied" ? (
-        <IconCheck className="size-4 text-primary" />
+        <IconCheck className="size-4 text-brand" />
       ) : status === "failed" ? (
         <IconX className="size-4 text-destructive" />
       ) : (

@@ -132,7 +132,7 @@ export default function DeployIndexPage() {
             className="border-border/60 transition-colors hover:border-primary/40"
           >
             <ItemMedia>
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 font-mono text-sm font-semibold text-primary">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 font-mono text-sm font-semibold text-brand">
                 {step.n}
               </div>
             </ItemMedia>
@@ -152,7 +152,7 @@ export default function DeployIndexPage() {
             <ItemActions>
               <Link
                 href={step.href}
-                className="flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                className="flex items-center gap-1 text-sm font-medium text-brand underline-offset-4 hover:underline"
               >
                 Open
                 <IconChevronRight className="size-4" />
@@ -164,7 +164,7 @@ export default function DeployIndexPage() {
 
       <section className="rounded-2xl border border-border/60 bg-card/40 p-6">
         <div className="flex items-start gap-4">
-          <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-brand">
             <IconCloudUpload className="size-6" />
           </div>
           <div className="flex-1">
@@ -178,7 +178,7 @@ export default function DeployIndexPage() {
           </div>
           <Link
             href="/tech/deploy/hosting"
-            className="flex shrink-0 items-center gap-1 self-center text-sm font-medium text-primary underline-offset-4 hover:underline"
+            className="flex shrink-0 items-center gap-1 self-center text-sm font-medium text-brand underline-offset-4 hover:underline"
           >
             Hosting
             <IconArrowRight className="size-4" />

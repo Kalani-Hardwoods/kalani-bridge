@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>Kalani Bridge — Creek bend</title>
+  <g fill="currentColor">
+    <path d="M2 71C16 57 11 32 2 19Q11 19 16 26L15 6Q23 9 22 27Q29 19 38 20C20 33 16 58 32 68Q17 64 2 71ZM70 53C83 43 83 32 69 22Q78 23 82 28L86 14Q91 18 88 30L98 24C89 37 88 43 97 53Q83 49 70 53Z"/>
+    <path d="M25 16Q24 4 42 4Q39 17 25 16ZM12 17Q1 17 2 5Q14 6 12 17ZM68 17Q68 6 81 6Q79 19 68 17Z" fill="currentColor"/>
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="M17 35Q49 57 85 30" stroke-width="4.5"/>
+      <path d="M31 42V60M45 44V60M59 44V57M72 39V52" stroke-width="3.5"/>
+      <path d="M17 57Q49 68 85 46" stroke-width="6"/>
+    </g>
+    <path d="M95 60C81 60 54 69 66 74C89 84 62 95 25 95C48 91 69 86 55 81C32 72 72 58 95 60ZM12 81Q23 73 40 74Q27 77 21 83Z" fill="currentColor"/>
+  </g>
+</svg>

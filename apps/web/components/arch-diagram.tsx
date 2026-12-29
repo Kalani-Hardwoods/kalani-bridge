@@ -78,7 +78,7 @@ export function ArchDiagram({ className }: { className?: string }) {
                   className={cn(
                     "flex size-9 shrink-0 items-center justify-center rounded-lg",
                     node.tone === "primary"
-                      ? "bg-primary/20 text-primary"
+                      ? "bg-primary/20 text-brand"
                       : "bg-background/60 text-muted-foreground"
                   )}
                 >
@@ -94,14 +94,14 @@ export function ArchDiagram({ className }: { className?: string }) {
                 </div>
               </div>
               {i < flow.length - 1 ? (
-                <IconChevronRight className="mx-auto size-4 shrink-0 rotate-90 text-muted-foreground/50 lg:rotate-0" />
+                <IconChevronRight className="mx-auto size-4 shrink-0 rotate-90 text-muted-foreground lg:rotate-0" />
               ) : null}
             </React.Fragment>
           ))}
         </div>
       </div>
       <div className="mt-4 flex items-center gap-3 rounded-xl border border-dashed border-primary/30 bg-primary/5 p-3">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-brand">
           <IconLock className="size-5" />
         </div>
         <div className="text-sm">

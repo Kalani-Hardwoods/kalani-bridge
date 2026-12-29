@@ -184,8 +184,8 @@ const severityLabel: Record<Severity, string> = {
 
 const severityClass: Record<Severity, string> = {
   breaks: "bg-destructive/15 text-destructive hover:bg-destructive/15",
-  silent: "bg-chart-3/20 text-chart-3 hover:bg-chart-3/20",
-  cost: "bg-primary/15 text-primary hover:bg-primary/15",
+  silent: "bg-chart-3/20 text-warning hover:bg-chart-3/20",
+  cost: "bg-primary/15 text-brand hover:bg-primary/15",
 }
 
 const counts = {
@@ -241,8 +241,8 @@ export default function HardeningPage() {
                 s.tone === "destructive"
                   ? "font-heading text-3xl text-destructive"
                   : s.tone === "chart"
-                    ? "font-heading text-3xl text-chart-3"
-                    : "font-heading text-3xl text-primary"
+                    ? "font-heading text-3xl text-warning"
+                    : "font-heading text-3xl text-brand"
               }
             >
               {s.v}
@@ -295,14 +295,14 @@ export default function HardeningPage() {
                     <p>{g.trap}</p>
                   </div>
                   <div>
-                    <div className="mb-1 text-xs font-medium tracking-wide text-primary uppercase">
+                    <div className="mb-1 text-xs font-medium tracking-wide text-brand uppercase">
                       What we do instead
                     </div>
                     <p>{g.fix}</p>
                   </div>
                   <Link
                     href={g.href}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-brand underline-offset-4 hover:underline"
                   >
                     Open the {g.where} page
                     <IconArrowRight className="size-4" />
@@ -340,7 +340,7 @@ export default function HardeningPage() {
               key={h.title}
               className="rounded-2xl border border-border/60 bg-card/40 p-5"
             >
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-brand">
                 <h.icon className="size-5" />
               </div>
               <h3 className="mt-3 font-heading text-base font-semibold">
@@ -352,7 +352,7 @@ export default function HardeningPage() {
         </div>
       </section>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           The traps are closed. Now make sure you&apos;d hear about the next
           one.

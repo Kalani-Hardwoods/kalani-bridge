@@ -193,7 +193,7 @@ export default function MonitoringPage() {
                         className={
                           a.sev === "page"
                             ? "bg-destructive/15 text-[10px] text-destructive uppercase hover:bg-destructive/15"
-                            : "bg-primary/15 text-[10px] text-primary uppercase hover:bg-primary/15"
+                            : "bg-primary/15 text-[10px] text-brand uppercase hover:bg-primary/15"
                         }
                       >
                         {a.sev}
@@ -224,7 +224,7 @@ export default function MonitoringPage() {
 
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <IconBell className="size-5 text-primary" />
+          <IconBell className="size-5 text-brand" />
           <h2 className="font-heading text-xl font-semibold">
             One topic, pointed at a person
           </h2>
@@ -246,7 +246,7 @@ export default function MonitoringPage() {
           the{" "}
           <Link
             href="/tech/hardening"
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="font-medium text-brand underline-offset-4 hover:underline"
           >
             gotchas page
           </Link>{" "}
@@ -259,7 +259,7 @@ export default function MonitoringPage() {
 
       <section className="space-y-6">
         <div className="flex items-center gap-2">
-          <IconChecklist className="size-5 text-primary" />
+          <IconChecklist className="size-5 text-brand" />
           <h2 className="font-heading text-xl font-semibold">
             Cutover, in order
           </h2>
@@ -315,7 +315,7 @@ export default function MonitoringPage() {
       </section>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconArrowBackUp className="size-4 text-primary" />
+        <IconArrowBackUp className="size-4 text-brand" />
         <AlertTitle>Rollback is two paste operations</AlertTitle>
         <AlertDescription>
           If the bridge misbehaves, recovery is repointing Transloadit and
@@ -332,7 +332,7 @@ export default function MonitoringPage() {
       <section id="budget" className="scroll-mt-24 space-y-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <IconReceipt2 className="size-5 text-primary" />
+            <IconReceipt2 className="size-5 text-brand" />
             <h2 className="font-heading text-xl font-semibold">
               Budget &amp; usage
             </h2>
@@ -345,15 +345,15 @@ export default function MonitoringPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <IconRefresh className="size-3.5" />
-          <span>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <IconRefresh className="size-3.5 shrink-0" />
+          <span className="min-w-0 flex-1 basis-48">
             Sample figures shown. Live values are fetched via{" "}
             <span className="font-mono">KalaniBudgetReader</span>.
           </span>
           <Badge
             variant="outline"
-            className="ml-auto border-primary/30 bg-primary/5 text-primary"
+            className="ml-auto border-primary/30 bg-primary/5 text-brand"
           >
             Last synced: just now
           </Badge>
@@ -366,7 +366,7 @@ export default function MonitoringPage() {
               <CardTitle className="font-heading text-3xl">$3.94</CardTitle>
             </CardHeader>
             <CardContent className="text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1 text-primary">
+              <span className="inline-flex items-center gap-1 text-brand">
                 <IconTrendingUp className="size-3.5" /> +4% vs last month
               </span>
             </CardContent>
@@ -456,7 +456,7 @@ export default function MonitoringPage() {
 
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <IconSettings className="size-4 text-primary" />
+            <IconSettings className="size-4 text-brand" />
             <h3 className="font-heading text-base font-semibold">
               Need to change something?
             </h3>
@@ -498,7 +498,7 @@ export default function MonitoringPage() {
                   href="https://us-east-1.console.aws.amazon.com/cost-management/home#/cost-explorer"
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-brand underline-offset-4 hover:underline"
                 >
                   Open Cost Explorer
                   <IconExternalLink className="size-4" />
@@ -527,7 +527,7 @@ export default function MonitoringPage() {
         </Alert>
       </section>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           That&apos;s the whole runbook. Keep it open the first week after
           cutover.

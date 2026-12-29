@@ -29,16 +29,8 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
       {/* Brand panel */}
-      <div className="relative hidden overflow-hidden bg-primary/10 lg:block">
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 60% at 30% 20%, oklch(0.852 0.199 91.936 / 0.35), transparent 70%), radial-gradient(50% 50% at 90% 90%, oklch(0.681 0.162 75.834 / 0.25), transparent 70%)",
-          }}
-        />
-        <div className="relative flex h-full flex-col justify-between p-12">
+      <div className="hidden brand-wash lg:block dark:bg-sidebar">
+        <div className="flex h-full flex-col justify-between p-12">
           <Link href="/" className="flex items-center gap-2.5">
             <BridgeLogo />
             <span className="font-heading text-lg font-semibold text-foreground">
@@ -139,7 +131,7 @@ export default function LoginPage() {
           </form>
 
           <Alert className="border-primary/30 bg-primary/5">
-            <IconShieldLock className="size-4 text-primary" />
+            <IconShieldLock className="size-4 text-brand" />
             <AlertTitle>Scaffold only</AlertTitle>
             <AlertDescription>
               This form is intentionally non-functional. Authentication will be

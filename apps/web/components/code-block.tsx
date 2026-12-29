@@ -71,7 +71,7 @@ export function CodeBlock({
             aria-label="Copy code"
           >
             {copied ? (
-              <IconCheck className="size-3.5 text-primary" />
+              <IconCheck className="size-3.5 text-brand" />
             ) : (
               <IconCopy className="size-3.5" />
             )}
@@ -83,7 +83,7 @@ export function CodeBlock({
           {shell
             ? code.split("\n").map((line, i) => (
                 <span key={i} className="table-row">
-                  <span className="table-cell pr-4 text-muted-foreground/50 select-none">
+                  <span className="table-cell pr-4 text-muted-foreground select-none">
                     $
                   </span>
                   <span className="table-cell">{line}</span>

@@ -84,7 +84,7 @@ export default function EventBridgePage() {
         <Card className="border-primary/30 bg-primary/5">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <IconBolt className="size-5 text-primary" />
+              <IconBolt className="size-5 text-brand" />
               <CardTitle className="text-base">kalani-bridge-create</CardTitle>
             </div>
             <CardDescription>detail-type: board.created</CardDescription>
@@ -211,7 +211,7 @@ export default function EventBridgePage() {
       </Alert>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconBolt className="size-4 text-primary" />
+        <IconBolt className="size-4 text-brand" />
         <AlertTitle>Room to fan out</AlertTitle>
         <AlertDescription>
           Because both flows are events on a bus, adding a Slack ping or a
@@ -220,7 +220,7 @@ export default function EventBridgePage() {
         </AlertDescription>
       </Alert>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           Routing is live. Add the public front door last.
         </p>

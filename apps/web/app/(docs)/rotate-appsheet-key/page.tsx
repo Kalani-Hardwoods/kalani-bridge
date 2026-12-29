@@ -52,7 +52,7 @@ export default function RotateAppSheetKeyPage() {
             Warm Lambda containers cache the secret with a TTL (see{" "}
             <Link
               href="/tech/deploy/lambda"
-              className="font-medium text-primary underline-offset-4 hover:underline"
+              className="font-medium text-brand underline-offset-4 hover:underline"
             >
               Lambda
             </Link>
@@ -69,7 +69,7 @@ export default function RotateAppSheetKeyPage() {
             there and can be{" "}
             <Link
               href="/replay-dlq"
-              className="font-medium text-primary underline-offset-4 hover:underline"
+              className="font-medium text-brand underline-offset-4 hover:underline"
             >
               replayed
             </Link>
@@ -79,7 +79,7 @@ export default function RotateAppSheetKeyPage() {
       </Steps>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconInfoCircle className="size-4 text-primary" />
+        <IconInfoCircle className="size-4 text-brand" />
         <AlertTitle>Never paste the key anywhere else.</AlertTitle>
         <AlertDescription>
           Not in Lambda environment variables, not in this repo, not in chat.

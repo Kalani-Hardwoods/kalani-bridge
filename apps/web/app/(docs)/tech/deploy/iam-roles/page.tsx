@@ -220,7 +220,7 @@ export default function IamRolesPage() {
       </Alert>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconInfoCircle className="size-4 text-primary" />
+        <IconInfoCircle className="size-4 text-brand" />
         <AlertTitle>Names and ARNs used below</AlertTitle>
         <AlertDescription>
           Bus <code>kalani-bridge</code>, transform function{" "}
@@ -249,7 +249,7 @@ export default function IamRolesPage() {
             className="mt-6 space-y-5"
           >
             <div className="flex flex-wrap items-center gap-3">
-              <Badge className="bg-primary/15 font-mono text-primary hover:bg-primary/15">
+              <Badge className="bg-primary/15 font-mono text-brand hover:bg-primary/15">
                 {r.name}
               </Badge>
               <span className="text-sm text-muted-foreground">{r.line}</span>
@@ -287,7 +287,7 @@ export default function IamRolesPage() {
         </AlertDescription>
       </Alert>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           Roles exist. Build the safety net they reference.
         </p>

@@ -68,7 +68,7 @@ export function PageHeader({
         ) : null}
         <div className="flex items-start gap-4">
           {IconEl ? (
-            <div className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary shadow-inner">
+            <div className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-brand shadow-inner">
               <IconEl className="size-6" />
             </div>
           ) : null}
@@ -76,7 +76,7 @@ export function PageHeader({
             {eyebrow ? (
               <Badge
                 variant="outline"
-                className="mb-3 border-primary/30 bg-primary/5 text-primary"
+                className="mb-3 border-primary/30 bg-primary/5 text-brand"
               >
                 {eyebrow}
               </Badge>

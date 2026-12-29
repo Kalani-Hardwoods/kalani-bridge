@@ -166,7 +166,7 @@ export default function ApiGatewayPage() {
                     {r.source}
                   </TableCell>
                   <TableCell>
-                    <Badge className="bg-primary/15 text-primary hover:bg-primary/15">
+                    <Badge className="bg-primary/15 text-brand hover:bg-primary/15">
                       {r.auth}
                     </Badge>
                   </TableCell>
@@ -317,7 +317,7 @@ export default function ApiGatewayPage() {
       </section>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconGauge className="size-4 text-primary" />
+        <IconGauge className="size-4 text-brand" />
         <AlertTitle>Which Shopify secret signs the webhook?</AlertTitle>
         <AlertDescription>
           Webhooks created by hand in Shopify admin are signed with the
@@ -347,7 +347,7 @@ export default function ApiGatewayPage() {
         </AlertDescription>
       </Alert>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           The bridge is complete. Last: host this runbook.
         </p>

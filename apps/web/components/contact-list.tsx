@@ -14,7 +14,7 @@ export function ContactList({ contacts }: { contacts?: readonly Contact[] }) {
           {email && (
             <a
               href={`mailto:${email}`}
-              className="break-all text-primary underline-offset-4 hover:underline"
+              className="break-all text-brand underline-offset-4 hover:underline"
             >
               {email}
             </a>
@@ -22,7 +22,7 @@ export function ContactList({ contacts }: { contacts?: readonly Contact[] }) {
           {phone && (
             <a
               href={`tel:${phone.replace(/\s/g, "")}`}
-              className="whitespace-nowrap text-primary underline-offset-4 hover:underline"
+              className="whitespace-nowrap text-brand underline-offset-4 hover:underline"
             >
               {phone}
             </a>

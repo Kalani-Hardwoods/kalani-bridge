@@ -108,7 +108,7 @@ export default function DlqPage() {
       />
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconShieldCheck className="size-4 text-primary" />
+        <IconShieldCheck className="size-4 text-brand" />
         <AlertTitle>Why only the delete path?</AlertTitle>
         <AlertDescription>
           The create flow is idempotent and easy to re-trigger — Transloadit can
@@ -197,7 +197,7 @@ export default function DlqPage() {
 
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <IconRotate className="size-5 text-primary" />
+          <IconRotate className="size-5 text-brand" />
           <h2 className="font-heading text-xl font-semibold">
             Replaying a stuck deletion
           </h2>
@@ -234,7 +234,7 @@ export default function DlqPage() {
         <CodeBlock language="ts" title="replay.ts" code={replaySketch} />
       </section>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           Safety net is up. Now the logic that does the work.
         </p>

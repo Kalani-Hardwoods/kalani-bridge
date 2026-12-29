@@ -25,7 +25,7 @@ export function GuidesList() {
           className="bg-card/50 hover:border-primary/40"
           render={<Link href={post.href} />}
         >
-          <ItemMedia className="size-9 rounded-lg border border-primary/20 bg-primary/10 text-primary">
+          <ItemMedia className="size-9 rounded-lg border border-primary/20 bg-primary/10 text-brand">
             <post.icon className="size-4" />
           </ItemMedia>
           <ItemContent className="min-w-0">
@@ -52,7 +52,7 @@ export function GuidesList() {
             </div>
           </ItemContent>
           <ItemActions>
-            <IconArrowRight className="size-4 text-muted-foreground transition-transform group-hover/item:translate-x-0.5 group-hover/item:text-primary" />
+            <IconArrowRight className="size-4 text-muted-foreground transition-transform group-hover/item:translate-x-0.5 group-hover/item:text-brand" />
           </ItemActions>
         </Item>
       ))}

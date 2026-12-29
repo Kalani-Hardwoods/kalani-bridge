@@ -111,7 +111,7 @@ export default function DocumentationPage() {
       />
 
       <Alert className="border-chart-3/30 bg-chart-3/5">
-        <IconEyeOff className="size-4 text-chart-3" />
+        <IconEyeOff className="size-4 text-warning" />
         <AlertTitle>Where it stands today</AlertTitle>
         <AlertDescription>
           The site has no real sign-in yet, so every protected value shows as
@@ -129,7 +129,7 @@ export default function DocumentationPage() {
               key={p.title}
               className="rounded-2xl border border-border/60 bg-card/40 p-5"
             >
-              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-brand">
                 <p.icon className="size-5" />
               </div>
               <h3 className="mt-3 font-heading text-base font-semibold">
@@ -246,7 +246,7 @@ export default function DocumentationPage() {
         </Accordion>
       </section>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           The full technical notes are in <code>apps/web/db/README.md</code>.
         </p>

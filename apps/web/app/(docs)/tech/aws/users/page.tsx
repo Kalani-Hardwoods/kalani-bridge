@@ -134,7 +134,7 @@ export default function AwsUsersPage() {
                         ? "flex size-10 items-center justify-center rounded-lg bg-destructive/10 text-destructive"
                         : r.tone === "muted"
                           ? "flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground"
-                          : "flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                          : "flex size-10 items-center justify-center rounded-lg bg-primary/10 text-brand"
                     }
                   >
                     <r.icon className="size-5" />
@@ -258,7 +258,7 @@ export default function AwsUsersPage() {
       </section>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconUserPlus className="size-4 text-primary" />
+        <IconUserPlus className="size-4 text-brand" />
         <AlertTitle>Off-boarding is the same list, in reverse</AlertTitle>
         <AlertDescription>
           When someone leaves, remove their user in Identity Center. Because
@@ -279,7 +279,7 @@ export default function AwsUsersPage() {
         </AlertDescription>
       </Alert>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           People are covered. Now the one robot we allow.
         </p>

@@ -47,7 +47,7 @@ export default function HostingPage() {
         <div className="space-y-3">
           <Item variant="outline" className="border-border/60">
             <ItemMedia variant="icon">
-              <IconServer className="size-5 text-primary" />
+              <IconServer className="size-5 text-brand" />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Compute: AWS App Runner</ItemTitle>
@@ -60,7 +60,7 @@ export default function HostingPage() {
           </Item>
           <Item variant="outline" className="border-border/60">
             <ItemMedia variant="icon">
-              <IconShieldCheck className="size-5 text-primary" />
+              <IconShieldCheck className="size-5 text-brand" />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Identity: assumes KalaniBudgetReader</ItemTitle>
@@ -73,7 +73,7 @@ export default function HostingPage() {
           </Item>
           <Item variant="outline" className="border-border/60">
             <ItemMedia variant="icon">
-              <IconLock className="size-5 text-primary" />
+              <IconLock className="size-5 text-brand" />
             </ItemMedia>
             <ItemContent>
               <ItemTitle>Access: internal only</ItemTitle>
@@ -88,7 +88,7 @@ export default function HostingPage() {
       </section>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconReceipt2 className="size-4 text-primary" />
+        <IconReceipt2 className="size-4 text-brand" />
         <AlertTitle>The only thing this site can touch in AWS</AlertTitle>
         <AlertDescription>
           Its role assumes <code>KalaniBudgetReader</code> and nothing else. It
@@ -163,7 +163,7 @@ export default function HostingPage() {
         </AlertDescription>
       </Alert>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           That&apos;s the whole migration. Back to the top?
         </p>

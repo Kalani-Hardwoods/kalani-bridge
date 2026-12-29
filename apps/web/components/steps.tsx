@@ -25,7 +25,7 @@ export function Step({ n, title, children, className }: StepProps) {
     <li className={cn("relative", className)}>
       <span
         aria-hidden
-        className="absolute -left-[43px] flex size-8 items-center justify-center rounded-full border border-primary/30 bg-primary/10 font-mono text-sm font-semibold text-primary shadow-sm"
+        className="absolute -left-[43px] flex size-8 items-center justify-center rounded-full border border-primary/30 bg-primary/10 font-mono text-sm font-semibold text-brand shadow-sm"
       >
         {n}
       </span>

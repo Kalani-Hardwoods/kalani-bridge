@@ -85,7 +85,7 @@ export default function ServiceAccountPage() {
         ].map((c) => (
           <Card key={c.t} className="border-border/60 bg-card/50">
             <CardHeader className="flex-row items-center gap-3 space-y-0">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-brand">
                 <c.icon className="size-5" />
               </div>
               <div>
@@ -98,7 +98,7 @@ export default function ServiceAccountPage() {
       </section>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconShieldCheck className="size-4 text-primary" />
+        <IconShieldCheck className="size-4 text-brand" />
         <AlertTitle>Prefer a role over static keys — always</AlertTitle>
         <AlertDescription>
           When the site runs on AWS, give its compute an execution role that{" "}
@@ -131,7 +131,7 @@ export default function ServiceAccountPage() {
           <TabsList>
             <TabsTrigger value="role">
               Role (preferred)
-              <Badge className="ml-2 bg-primary/15 text-primary hover:bg-primary/15">
+              <Badge className="ml-2 bg-primary/15 text-brand hover:bg-primary/15">
                 recommended
               </Badge>
             </TabsTrigger>
@@ -234,7 +234,7 @@ export default function ServiceAccountPage() {
         </AlertDescription>
       </Alert>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           Foundation done. Time to build the bridge itself.
         </p>

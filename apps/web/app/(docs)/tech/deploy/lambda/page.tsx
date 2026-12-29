@@ -250,7 +250,7 @@ export default function LambdaPage() {
       </section>
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconKey className="size-4 text-primary" />
+        <IconKey className="size-4 text-brand" />
         <AlertTitle>The AppSheet key comes from Secrets Manager</AlertTitle>
         <AlertDescription>
           Never bake the AppSheet API key into the function or an env var in
@@ -266,7 +266,7 @@ export default function LambdaPage() {
       <CodeBlock language="ts" title="creds.ts" code={secretCache} />
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconGauge className="size-4 text-primary" />
+        <IconGauge className="size-4 text-brand" />
         <AlertTitle>Cap the concurrency at 5</AlertTitle>
         <AlertDescription>
           Reserved concurrency is doing two jobs here. It keeps a burst of
@@ -333,7 +333,7 @@ export default function LambdaPage() {
         </Steps>
       </section>
 
-      <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-card/40 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card/40 p-6">
         <p className="text-sm text-muted-foreground">
           The logic is deployed. Now route events to it.
         </p>

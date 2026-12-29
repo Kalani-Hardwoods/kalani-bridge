@@ -32,7 +32,7 @@ export default function ConsoleBudgetsPage() {
       />
 
       <Alert className="border-primary/30 bg-primary/5">
-        <IconInfoCircle className="size-4 text-primary" />
+        <IconInfoCircle className="size-4 text-brand" />
         <AlertTitle>You need billing access</AlertTitle>
         <AlertDescription>
           Editing budgets requires the <em>Admins</em> permission set. The{" "}
