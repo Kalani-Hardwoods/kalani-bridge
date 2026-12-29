@@ -1,4 +1,5 @@
-import { IconArrowRight, IconMapPin } from "@tabler/icons-react"
+import Link from "next/link"
+import { IconArrowRight, IconArrowUp, IconMapPin } from "@tabler/icons-react"
 
 import { BridgeLogo } from "@/components/bridge-logo"
 import { LinkButton } from "@/components/link-button"
@@ -7,7 +8,7 @@ import { AwsPortalBadge } from "@/components/aws-portal-badge"
 
 export default function LandingPage() {
   return (
-    <div className="min-h-svh">
+    <div id="top" className="flex min-h-svh flex-col">
       <div className="brand-wash">
         <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
           <div className="flex items-center gap-2.5">
@@ -53,6 +54,26 @@ export default function LandingPage() {
           <GuidesList />
         </div>
       </section>
+
+      <footer className="mt-auto border-t bg-muted/30">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2 font-heading font-semibold">
+            <BridgeLogo className="size-7 text-brand" />
+            Kalani Bridge
+          </div>
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground [&_a]:py-2 [&_a:hover]:text-brand"
+          >
+            <Link href="/user-guide/overview">User guide</Link>
+            <Link href="/tech/overview">IT administrator</Link>
+            <a href="#top" className="flex items-center gap-1">
+              Back to top
+              <IconArrowUp aria-hidden="true" className="size-4" />
+            </a>
+          </nav>
+        </div>
+      </footer>
     </div>
   )
 }
