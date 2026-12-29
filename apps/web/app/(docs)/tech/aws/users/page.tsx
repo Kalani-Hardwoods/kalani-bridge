@@ -15,6 +15,7 @@ import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
 import { CodeBlock } from "@/components/code-block"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Card,
   CardContent,
@@ -38,7 +39,7 @@ import {
   TableRow,
 } from "@workspace/ui/components/table"
 
-export const metadata = { title: "Adding people" }
+export const metadata = pageMetadata("/tech/aws/users")
 
 const roles = [
   {

@@ -13,6 +13,7 @@ import {
 
 import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Accordion,
   AccordionContent,
@@ -26,7 +27,7 @@ import {
 } from "@workspace/ui/components/alert"
 import { Badge } from "@workspace/ui/components/badge"
 
-export const metadata = { title: "Gotchas" }
+export const metadata = pageMetadata("/tech/hardening")
 
 type Severity = "breaks" | "silent" | "cost"
 

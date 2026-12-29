@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
 import { CodeBlock } from "@/components/code-block"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Alert,
   AlertDescription,
@@ -24,7 +25,7 @@ import {
   TableRow,
 } from "@workspace/ui/components/table"
 
-export const metadata = { title: "Dead-letter queue" }
+export const metadata = pageMetadata("/tech/deploy/dlq")
 
 const createQueue = `aws sqs create-queue \\
   --queue-name kalani-bridge-delete-dlq \\

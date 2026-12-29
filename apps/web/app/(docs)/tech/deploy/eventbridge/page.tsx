@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
 import { CodeBlock } from "@/components/code-block"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Alert,
   AlertDescription,
@@ -25,7 +26,7 @@ import {
 } from "@workspace/ui/components/card"
 import { Badge } from "@workspace/ui/components/badge"
 
-export const metadata = { title: "EventBridge" }
+export const metadata = pageMetadata("/tech/deploy/eventbridge")
 
 const createRule = `{
   "source": ["kalani.bridge"],

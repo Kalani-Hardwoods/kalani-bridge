@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
 import { CodeBlock } from "@/components/code-block"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Alert,
   AlertDescription,
@@ -25,7 +26,7 @@ import {
   ItemTitle,
 } from "@workspace/ui/components/item"
 
-export const metadata = { title: "Hosting this site" }
+export const metadata = pageMetadata("/tech/deploy/hosting")
 
 export default function HostingPage() {
   return (

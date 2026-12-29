@@ -15,6 +15,7 @@ import {
 } from "@tabler/icons-react"
 
 import { PageHeader } from "@/components/page-header"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Alert,
   AlertDescription,
@@ -30,7 +31,7 @@ import {
   ItemTitle,
 } from "@workspace/ui/components/item"
 
-export const metadata = { title: "What to build" }
+export const metadata = pageMetadata("/tech/deploy")
 
 type DeployStep = {
   n: number

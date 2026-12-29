@@ -7,6 +7,7 @@ import {
 } from "@tabler/icons-react"
 
 import { BridgeLogo } from "@/components/bridge-logo"
+import { pageMetadata } from "@/lib/page-metadata"
 import { Button } from "@workspace/ui/components/button"
 import { Input } from "@workspace/ui/components/input"
 import { Badge } from "@workspace/ui/components/badge"
@@ -23,7 +24,7 @@ import {
   AlertTitle,
 } from "@workspace/ui/components/alert"
 
-export const metadata = { title: "Sign in" }
+export const metadata = pageMetadata("/login")
 
 export default function LoginPage() {
   return (

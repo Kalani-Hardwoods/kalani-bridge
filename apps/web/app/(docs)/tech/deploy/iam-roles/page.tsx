@@ -11,6 +11,7 @@ import {
 import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { CodeBlock } from "@/components/code-block"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Tabs,
   TabsContent,
@@ -24,7 +25,7 @@ import {
 } from "@workspace/ui/components/alert"
 import { Badge } from "@workspace/ui/components/badge"
 
-export const metadata = { title: "IAM roles" }
+export const metadata = pageMetadata("/tech/deploy/iam-roles")
 
 const apigwTrust = `{
   "Version": "2012-10-17",

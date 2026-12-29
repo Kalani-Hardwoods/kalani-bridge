@@ -34,8 +34,9 @@ import {
   ProtectedPlaceholder,
   SensitiveValue,
 } from "@/components/sensitive-value"
+import { pageMetadata } from "@/lib/page-metadata"
 
-export const metadata = { title: "AWS account & region" }
+export const metadata = pageMetadata("/tech/aws/account")
 
 const account = [
   { icon: IconId, label: "Account name", value: "akahione" },

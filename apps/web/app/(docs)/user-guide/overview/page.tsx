@@ -11,8 +11,9 @@ import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { llmsDocPath, llmsFullTxt } from "@/lib/llms"
 import { llmsSections } from "@/lib/nav"
+import { pageMetadata } from "@/lib/page-metadata"
 
-export const metadata = { title: "Overview" }
+export const metadata = pageMetadata("/user-guide/overview")
 
 const endpoints = [
   {

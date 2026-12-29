@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
 import { CodeBlock } from "@/components/code-block"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Accordion,
   AccordionContent,
@@ -23,7 +24,7 @@ import {
   AlertTitle,
 } from "@workspace/ui/components/alert"
 
-export const metadata = { title: "Documentation" }
+export const metadata = pageMetadata("/tech/documentation")
 
 const parts = [
   {

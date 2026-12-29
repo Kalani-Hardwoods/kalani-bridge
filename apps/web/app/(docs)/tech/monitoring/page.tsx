@@ -18,6 +18,7 @@ import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
 import { CodeBlock } from "@/components/code-block"
 import { UsageChart } from "@/components/usage-chart"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Alert,
   AlertDescription,
@@ -46,7 +47,7 @@ import {
   ProgressValue,
 } from "@workspace/ui/components/progress"
 
-export const metadata = { title: "Monitoring" }
+export const metadata = pageMetadata("/tech/monitoring")
 
 const alarms = [
   {

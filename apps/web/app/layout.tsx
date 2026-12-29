@@ -3,14 +3,18 @@ import { Geist_Mono, Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { cn } from "@workspace/ui/lib/utils"
+import { pageMetadata, publicOrigin, siteName } from "@/lib/page-metadata"
 
+// The homepage uses these as they are; every other page replaces them with its
+// own entry in lib/page-metadata.ts.
 export const metadata: Metadata = {
+  ...pageMetadata("/"),
+  metadataBase: new URL(publicOrigin()),
   title: {
-    default: "Kalani Bridge",
-    template: "Kalani Bridge | %s",
+    default: siteName,
+    template: `${siteName} | %s`,
   },
-  description:
-    "Internal runbook for Kalani Hardwoods: replacing WebhookRelay with an AWS-native ingest path between AppSheet and Shopify.",
+  twitter: { card: "summary_large_image" },
 }
 
 // The theme follows the system setting in CSS alone; see globals.css. These

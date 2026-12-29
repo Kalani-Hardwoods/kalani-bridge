@@ -13,6 +13,7 @@ import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
 import { CodeBlock } from "@/components/code-block"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Tabs,
   TabsContent,
@@ -33,7 +34,7 @@ import {
   TableRow,
 } from "@workspace/ui/components/table"
 
-export const metadata = { title: "Lambda" }
+export const metadata = pageMetadata("/tech/deploy/lambda")
 
 const config = [
   { k: "Function name", v: "kalani-bridge" },

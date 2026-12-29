@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
 import { CodeBlock } from "@/components/code-block"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Tabs,
   TabsContent,
@@ -30,7 +31,7 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card"
 
-export const metadata = { title: "Budget monitor role" }
+export const metadata = pageMetadata("/tech/aws/service-account")
 
 const policyJson = `{
   "Version": "2012-10-17",

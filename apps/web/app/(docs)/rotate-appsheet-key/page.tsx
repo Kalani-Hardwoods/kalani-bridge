@@ -10,8 +10,9 @@ import {
   AlertTitle,
 } from "@workspace/ui/components/alert"
 import { formatPostDate } from "@/lib/posts"
+import { pageMetadata } from "@/lib/page-metadata"
 
-export const metadata = { title: "Rotating the AppSheet access key" }
+export const metadata = pageMetadata("/rotate-appsheet-key")
 
 const update = `aws secretsmanager put-secret-value \\
   --secret-id kalani/appsheet \\

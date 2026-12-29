@@ -9,6 +9,7 @@ import {
 import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { Step, Steps } from "@/components/steps"
+import { pageMetadata } from "@/lib/page-metadata"
 import {
   Alert,
   AlertDescription,
@@ -16,7 +17,7 @@ import {
 } from "@workspace/ui/components/alert"
 import { Button } from "@workspace/ui/components/button"
 
-export const metadata = { title: "Change a budget in AWS" }
+export const metadata = pageMetadata("/tech/console/budgets")
 
 export default function ConsoleBudgetsPage() {
   return (

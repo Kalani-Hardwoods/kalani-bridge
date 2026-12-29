@@ -11,8 +11,9 @@ import { PageHeader } from "@/components/page-header"
 import { LinkButton } from "@/components/link-button"
 import { llmsDocPath, llmsFullTxt } from "@/lib/llms"
 import { llmsSections } from "@/lib/nav"
+import { pageMetadata } from "@/lib/page-metadata"
 
-export const metadata = { title: "IT Administrator Overview" }
+export const metadata = pageMetadata("/tech/overview")
 
 const endpoints = [
   {
@@ -43,7 +44,8 @@ export default function OverviewPage() {
         copyText={llmsFullTxt}
         description={
           <>
-          How-to guide for setting up and maintaing the Kalani Bridge application.
+            How-to guide for setting up and maintaing the Kalani Bridge
+            application.
           </>
         }
       />
@@ -52,11 +54,12 @@ export default function OverviewPage() {
           Get started
         </h2>
         <p>
-            This project uses AWS to bridge an AppSheet app to a Shopify
-            e-commerce store.
+          This project uses AWS to bridge an AppSheet app to a Shopify
+          e-commerce store.
         </p>
         <p>
-        If you are interested in how to use the app, see the <Link href="/user-guide">user guide.</Link>
+          If you are interested in how to use the app, see the{" "}
+          <Link href="/user-guide">user guide.</Link>
         </p>
       </section>
       <section className="space-y-6">
@@ -118,16 +121,10 @@ export default function OverviewPage() {
         </h2>
         <p>
           If a listing is missing or a deleted board still appears in AppSheet,
-          check the{" "}
-          <Link href="/tech/monitoring">
-            bridge alarms
-          </Link>{" "}
-          and logs for the affected event. For failed deliveries to the deletion
-          handler, inspect the{" "}
-          <Link href="/tech/deploy/dlq">
-            dead-letter queue
-          </Link>
-          . Fix the cause before replaying the event, then verify the result in
+          check the <Link href="/tech/monitoring">bridge alarms</Link> and logs
+          for the affected event. For failed deliveries to the deletion handler,
+          inspect the <Link href="/tech/deploy/dlq">dead-letter queue</Link>.
+          Fix the cause before replaying the event, then verify the result in
           AppSheet.
         </p>
       </section>
@@ -142,16 +139,11 @@ export default function OverviewPage() {
           What is llms.txt?
         </h2>
         <p>
-          <a
-            href="https://llmstxt.org"
-          >
-            llms.txt
-          </a>{" "}
-          is a proposed convention for a Markdown file at the root of a site. It
-          starts with the project name and a one-line summary, then lists links
-          to the documents that matter, each with a short description. An AI
-          agent can use this see what is available without parsing the
-          site&apos;s HTML.
+          <a href="https://llmstxt.org">llms.txt</a> is a proposed convention
+          for a Markdown file at the root of a site. It starts with the project
+          name and a one-line summary, then lists links to the documents that
+          matter, each with a short description. An AI agent can use this see
+          what is available without parsing the site&apos;s HTML.
         </p>
         <p>
           <code className="font-mono text-foreground">/llms.txt</code> is the
@@ -169,10 +161,7 @@ export default function OverviewPage() {
               <IconFileText className="mt-0.5 size-4 shrink-0 text-brand" />
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={e.href}
-                    className="font-mono text-sm"
-                  >
+                  <a href={e.href} className="font-mono text-sm">
                     {e.href}
                   </a>
                   <span className="font-mono text-[10px] text-muted-foreground">

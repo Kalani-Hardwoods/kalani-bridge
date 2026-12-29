@@ -10,8 +10,9 @@ import {
   AlertTitle,
 } from "@workspace/ui/components/alert"
 import { formatPostDate } from "@/lib/posts"
+import { pageMetadata } from "@/lib/page-metadata"
 
-export const metadata = { title: "Replaying failed deletes from the DLQ" }
+export const metadata = pageMetadata("/replay-dlq")
 
 const peek = `aws sqs receive-message \\
   --queue-url https://sqs.us-west-2.amazonaws.com/312635943953/kalani-bridge-delete-dlq \\
