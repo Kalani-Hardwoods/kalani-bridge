@@ -6,7 +6,14 @@ import { IconChevronRight } from "@tabler/icons-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 import { Badge } from "@workspace/ui/components/badge"
-import { CopyButton, CopyPageButton } from "@/components/copy-button"
+import {
+  CopyButton,
+  CopyPageButton,
+  DisabledCopyButton,
+} from "@/components/copy-button"
+
+/** Temporary: set to true once the docs are written. */
+const PAGE_COPY_ENABLED: boolean = false
 
 type Crumb = { title: string; href?: Route }
 
@@ -92,7 +99,9 @@ export function PageHeader({
           </div>
         </div>
       </header>
-      {copyText !== undefined ? (
+      {!PAGE_COPY_ENABLED ? (
+        <DisabledCopyButton />
+      ) : copyText !== undefined ? (
         <CopyButton text={copyText} />
       ) : (
         <CopyPageButton />

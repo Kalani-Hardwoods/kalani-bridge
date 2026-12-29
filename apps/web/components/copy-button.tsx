@@ -5,6 +5,11 @@ import { IconCheck, IconCopy, IconX } from "@tabler/icons-react"
 
 import { cn } from "@workspace/ui/lib/utils"
 import { Button } from "@workspace/ui/components/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@workspace/ui/components/tooltip"
 import { COPY_ROOT_ATTR } from "@/lib/copy-root"
 import { htmlToMarkdown } from "@/lib/html-to-markdown"
 
@@ -55,6 +60,40 @@ export function CopyButton({
           ? "Copy failed"
           : label}
     </Button>
+  )
+}
+
+const COPY_DISABLED_MESSAGE =
+  "AI documentation is disabled until the writing process is complete."
+
+/**
+ * Stands in for the page copy button while the docs are being written. Uses
+ * aria-disabled, not disabled, so it still gets the hover and focus events
+ * that open the tooltip.
+ */
+export function DisabledCopyButton({ className }: { className?: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        closeOnClick={false}
+        render={
+          <Button
+            variant="outline"
+            size="sm"
+            aria-disabled="true"
+            aria-description={COPY_DISABLED_MESSAGE}
+            className={cn(
+              "cursor-not-allowed text-muted-foreground opacity-50",
+              className
+            )}
+          />
+        }
+      >
+        <IconCopy className="size-4" />
+        Copy to clipboard
+      </TooltipTrigger>
+      <TooltipContent>{COPY_DISABLED_MESSAGE}</TooltipContent>
+    </Tooltip>
   )
 }
 
