@@ -50,12 +50,7 @@ export default function RotateAppSheetKeyPage() {
         <Step n={3} title="Wait out the cache">
           <p>
             Warm Lambda containers cache the secret with a TTL (see{" "}
-            <Link
-              href="/tech/deploy/lambda"
-              className="font-medium text-brand underline-offset-4 hover:underline"
-            >
-              Lambda
-            </Link>
+            <Link href="/tech/deploy/lambda">Lambda</Link>
             ). Give it at least one full TTL so every container has picked up
             the new key, then trigger a test create and confirm it lands in
             AppSheet.
@@ -66,14 +61,7 @@ export default function RotateAppSheetKeyPage() {
           <p>
             Back in AppSheet, delete the old key. Watch the DLQ alarm for the
             next hour — if anything still held the old key, its deletes show up
-            there and can be{" "}
-            <Link
-              href="/replay-dlq"
-              className="font-medium text-brand underline-offset-4 hover:underline"
-            >
-              replayed
-            </Link>
-            .
+            there and can be <Link href="/replay-dlq">replayed</Link>.
           </p>
         </Step>
       </Steps>

@@ -95,7 +95,7 @@ export default function AwsAccountPage() {
                 because it has only the neccessary permissions. For more access,
                 use the AdministratorAccess role, which is essentially the
                 &ldquo;super admin&rdquo;.{" "}
-                <Link href="/tech/aws/service-account" className="underline">
+                <Link href="/tech/aws/service-account">
                   <i>Need even more access, like billing?</i>
                 </Link>
               </ItemDescription>

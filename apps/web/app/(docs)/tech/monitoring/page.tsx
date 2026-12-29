@@ -243,16 +243,10 @@ export default function MonitoringPage() {
         </h2>
         <p className="text-sm text-muted-foreground">
           Alarms only fire on failures the system noticed. The failure modes on
-          the{" "}
-          <Link
-            href="/tech/hardening"
-            className="font-medium text-brand underline-offset-4 hover:underline"
-          >
-            gotchas page
-          </Link>{" "}
-          that worry me most are the ones that return 200 — an event routed
-          nowhere, a delete that matched no key. Nothing will page you. The only
-          thing that catches those is comparing the two sides on a schedule.
+          the <Link href="/tech/hardening">gotchas page</Link> that worry me
+          most are the ones that return 200 — an event routed nowhere, a delete
+          that matched no key. Nothing will page you. The only thing that
+          catches those is comparing the two sides on a schedule.
         </p>
         <CodeBlock title="reconcile.sql" code={reconcile} />
       </section>
@@ -498,7 +492,7 @@ export default function MonitoringPage() {
                   href="https://us-east-1.console.aws.amazon.com/cost-management/home#/cost-explorer"
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-brand underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm"
                 >
                   Open Cost Explorer
                   <IconExternalLink className="size-4" />
@@ -515,14 +509,7 @@ export default function MonitoringPage() {
             If these figures are stale or zero, the budget reader likely lost
             access. Confirm the KalaniBudgetReader role still exists and its
             policy is attached — see the{" "}
-            <LinkButton
-              href="/tech/aws/service-account"
-              variant="link"
-              className="h-auto p-0 align-baseline"
-            >
-              budget monitor page
-            </LinkButton>
-            .
+            <Link href="/tech/aws/service-account">budget monitor page</Link>.
           </AlertDescription>
         </Alert>
       </section>

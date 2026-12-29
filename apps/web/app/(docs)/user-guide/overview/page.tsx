@@ -71,7 +71,7 @@ export default function OverviewPage() {
         </p>
       </section>
 
-      <section className="space-y-6 [&_p_a]:font-medium [&_p_a]:text-brand [&_p_a]:underline [&_p_a]:underline-offset-4">
+      <section className="space-y-6">
         <h2 className="font-heading text-xl font-semibold">Setup</h2>
         <Steps>
           <Step n={1} title="Confirm your AWS account and region">
@@ -130,16 +130,10 @@ export default function OverviewPage() {
         </h2>
         <p>
           If a listing is missing or a deleted board still appears in AppSheet,
-          check the{" "}
-          <Link className="underline" href="/tech/monitoring">
-            bridge alarms
-          </Link>{" "}
-          and logs for the affected event. For failed deliveries to the deletion
-          handler, inspect the{" "}
-          <Link className="underline" href="/tech/deploy/dlq">
-            dead-letter queue
-          </Link>
-          . Fix the cause before replaying the event, then verify the result in
+          check the <Link href="/tech/monitoring">bridge alarms</Link> and logs
+          for the affected event. For failed deliveries to the deletion handler,
+          inspect the <Link href="/tech/deploy/dlq">dead-letter queue</Link>.
+          Fix the cause before replaying the event, then verify the result in
           AppSheet.
         </p>
       </section>
@@ -154,17 +148,11 @@ export default function OverviewPage() {
           What is llms.txt?
         </h2>
         <p>
-          <a
-            href="https://llmstxt.org"
-            className="font-medium text-brand underline-offset-4 hover:underline"
-          >
-            llms.txt
-          </a>{" "}
-          is a proposed convention for a Markdown file at the root of a site. It
-          starts with the project name and a one-line summary, then lists links
-          to the documents that matter, each with a short description. An AI
-          agent can use this see what is available without parsing the
-          site&apos;s HTML.
+          <a href="https://llmstxt.org">llms.txt</a> is a proposed convention
+          for a Markdown file at the root of a site. It starts with the project
+          name and a one-line summary, then lists links to the documents that
+          matter, each with a short description. An AI agent can use this see
+          what is available without parsing the site&apos;s HTML.
         </p>
         <p>
           <code className="font-mono text-foreground">/llms.txt</code> is the
@@ -182,10 +170,7 @@ export default function OverviewPage() {
               <IconFileText className="mt-0.5 size-4 shrink-0 text-brand" />
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={e.href}
-                    className="font-mono text-sm font-medium text-brand underline-offset-4 hover:underline"
-                  >
+                  <a href={e.href} className="font-mono text-sm">
                     {e.href}
                   </a>
                   <span className="font-mono text-[10px] text-muted-foreground">

@@ -95,7 +95,7 @@ export default function DocsLayout({
           </header>
           <div
             data-copy-root
-            className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8"
+            className="mx-auto w-full max-w-4xl px-5 py-10 content-links sm:px-8"
           >
             {children}
           </div>

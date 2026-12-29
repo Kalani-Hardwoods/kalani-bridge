@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   IconArrowLeft,
   IconBellRinging,
@@ -91,13 +92,9 @@ export default function ConsoleBudgetsPage() {
             <p>
               Save. The read-only reader picks up the new numbers on its next
               sync, and the{" "}
-              <LinkButton
-                href="/tech/monitoring#budget"
-                variant="link"
-                className="h-auto p-0 align-baseline"
-              >
+              <Link href="/tech/monitoring#budget">
                 Budget &amp; usage section
-              </LinkButton>{" "}
+              </Link>{" "}
               reflects them.
             </p>
           </Step>

@@ -12,17 +12,14 @@ export function ContactList({ contacts }: { contacts?: readonly Contact[] }) {
         <li key={name} className="flex flex-wrap items-baseline gap-x-3">
           <span className="font-medium">{name}</span>
           {email && (
-            <a
-              href={`mailto:${email}`}
-              className="break-all text-brand underline-offset-4 hover:underline"
-            >
+            <a href={`mailto:${email}`} className="break-all">
               {email}
             </a>
           )}
           {phone && (
             <a
               href={`tel:${phone.replace(/\s/g, "")}`}
-              className="whitespace-nowrap text-brand underline-offset-4 hover:underline"
+              className="whitespace-nowrap"
             >
               {phone}
             </a>

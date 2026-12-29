@@ -199,14 +199,8 @@ export default function EventBridgePage() {
           EventBridge may deliver the same event more than once, and a retried
           delete can arrive after a later create for the same product. The
           transform Lambda has to be safe to run twice on the same event — that
-          is handled on the{" "}
-          <Link
-            href="/tech/deploy/lambda"
-            className="font-medium text-foreground underline-offset-4 hover:underline"
-          >
-            Lambda page
-          </Link>
-          , and it is not optional.
+          is handled on the <Link href="/tech/deploy/lambda">Lambda page</Link>,
+          and it is not optional.
         </AlertDescription>
       </Alert>
 

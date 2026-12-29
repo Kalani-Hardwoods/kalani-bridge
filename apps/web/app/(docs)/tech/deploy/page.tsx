@@ -104,13 +104,8 @@ export default function DeployIndexPage() {
         <AlertDescription>
           Three of the five components have a step that looks right, is accepted
           by AWS without complaint, and does not work:{" "}
-          <Link
-            href="/tech/hardening"
-            className="font-medium text-foreground underline-offset-4 hover:underline"
-          >
-            the gotchas page
-          </Link>{" "}
-          lists all of them. Skim it before step 1 rather than after step 5.
+          <Link href="/tech/hardening">the gotchas page</Link> lists all of
+          them. Skim it before step 1 rather than after step 5.
         </AlertDescription>
       </Alert>
 
@@ -152,7 +147,7 @@ export default function DeployIndexPage() {
             <ItemActions>
               <Link
                 href={step.href}
-                className="flex items-center gap-1 text-sm font-medium text-brand underline-offset-4 hover:underline"
+                className="flex items-center gap-1 text-sm"
               >
                 Open
                 <IconChevronRight className="size-4" />
@@ -178,7 +173,7 @@ export default function DeployIndexPage() {
           </div>
           <Link
             href="/tech/deploy/hosting"
-            className="flex shrink-0 items-center gap-1 self-center text-sm font-medium text-brand underline-offset-4 hover:underline"
+            className="flex shrink-0 items-center gap-1 self-center text-sm"
           >
             Hosting
             <IconArrowRight className="size-4" />

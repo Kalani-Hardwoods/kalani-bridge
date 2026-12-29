@@ -143,6 +143,13 @@
   }
 }
 
+/* One style for every text link in the content below; buttons and nav opt out. */
+@utility content-links {
+  & a:not([data-slot="button"], nav *) {
+    @apply font-medium text-brand underline underline-offset-4 hover:text-brand;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

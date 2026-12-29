@@ -43,35 +43,23 @@ export default function OverviewPage() {
         copyText={llmsFullTxt}
         description={
           <>
-            This project uses AWS to bridge an AppSheet app to a Shopify
-            e-commerce store.
+          How-to guide for setting up and maintaing the Kalani Bridge application.
           </>
         }
       />
       <section className="space-y-4 text-sm leading-relaxed text-muted-foreground">
         <h2 className="font-heading text-xl font-semibold text-foreground">
-          Purpose
+          Get started
         </h2>
         <p>
-          When a board is ready to be posted on the Shopify, a person at the
-          shop will use a tablet or phone to take a picture using the AppSheet
-          app.
+            This project uses AWS to bridge an AppSheet app to a Shopify
+            e-commerce store.
         </p>
         <p>
-          Additional information is added about the board, such as dimensions,
-          and it will be used accordingly in the Shopify page.
-        </p>
-        <p>
-          It can be used to modify listings, but you have to delete and add a
-          new one.
-        </p>
-        <p>
-          For example, let&apos;s say you want to change the price of a board.
-          You would delete the old listing and add it again with the new price.
+        If you are interested in how to use the app, see the <Link href="/user-guide">user guide.</Link>
         </p>
       </section>
-
-      <section className="space-y-6 [&_p_a]:font-medium [&_p_a]:text-brand [&_p_a]:underline [&_p_a]:underline-offset-4">
+      <section className="space-y-6">
         <h2 className="font-heading text-xl font-semibold">Setup</h2>
         <Steps>
           <Step n={1} title="Confirm your AWS account and region">
@@ -131,12 +119,12 @@ export default function OverviewPage() {
         <p>
           If a listing is missing or a deleted board still appears in AppSheet,
           check the{" "}
-          <Link className="underline" href="/tech/monitoring">
+          <Link href="/tech/monitoring">
             bridge alarms
           </Link>{" "}
           and logs for the affected event. For failed deliveries to the deletion
           handler, inspect the{" "}
-          <Link className="underline" href="/tech/deploy/dlq">
+          <Link href="/tech/deploy/dlq">
             dead-letter queue
           </Link>
           . Fix the cause before replaying the event, then verify the result in
@@ -156,7 +144,6 @@ export default function OverviewPage() {
         <p>
           <a
             href="https://llmstxt.org"
-            className="font-medium text-brand underline-offset-4 hover:underline"
           >
             llms.txt
           </a>{" "}
@@ -184,7 +171,7 @@ export default function OverviewPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={e.href}
-                    className="font-mono text-sm font-medium text-brand underline-offset-4 hover:underline"
+                    className="font-mono text-sm"
                   >
                     {e.href}
                   </a>

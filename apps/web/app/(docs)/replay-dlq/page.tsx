@@ -58,10 +58,7 @@ export default function ReplayDlqPage() {
           <ul className="list-disc space-y-1 pl-5">
             <li>
               AppSheet API returned 401 — the key was rotated or revoked. See{" "}
-              <Link
-                href="/rotate-appsheet-key"
-                className="font-medium text-brand underline-offset-4 hover:underline"
-              >
+              <Link href="/rotate-appsheet-key">
                 Rotating the AppSheet access key
               </Link>
               .
@@ -79,16 +76,11 @@ export default function ReplayDlqPage() {
         <Step n={3} title="Replay: receive, put, then delete">
           <p>
             Use the replay script from the{" "}
-            <Link
-              href="/tech/deploy/dlq"
-              className="font-medium text-brand underline-offset-4 hover:underline"
-            >
-              dead-letter queue guide
-            </Link>
-            . Order matters: put the event back on the{" "}
-            <code>kalani-bridge</code> bus <em>before</em> deleting the SQS
-            message, so a crash halfway through duplicates a delete instead of
-            losing one. Deletes are idempotent, so a duplicate is safe.
+            <Link href="/tech/deploy/dlq">dead-letter queue guide</Link>. Order
+            matters: put the event back on the <code>kalani-bridge</code> bus{" "}
+            <em>before</em> deleting the SQS message, so a crash halfway through
+            duplicates a delete instead of losing one. Deletes are idempotent,
+            so a duplicate is safe.
           </p>
         </Step>
 

@@ -302,7 +302,7 @@ export default function HardeningPage() {
                   </div>
                   <Link
                     href={g.href}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-brand underline-offset-4 hover:underline"
+                    className="inline-flex items-center gap-1 text-sm"
                   >
                     Open the {g.where} page
                     <IconArrowRight className="size-4" />

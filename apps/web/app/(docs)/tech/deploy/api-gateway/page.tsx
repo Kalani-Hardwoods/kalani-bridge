@@ -337,13 +337,7 @@ export default function ApiGatewayPage() {
           through. Only then switch the delete flow. Keep the WebhookRelay
           endpoints alive until both have run clean for a day — the full
           sequence, including how to roll back, is on the{" "}
-          <Link
-            href="/tech/monitoring"
-            className="font-medium text-foreground underline-offset-4 hover:underline"
-          >
-            monitoring page
-          </Link>
-          .
+          <Link href="/tech/monitoring">monitoring page</Link>.
         </AlertDescription>
       </Alert>
 
