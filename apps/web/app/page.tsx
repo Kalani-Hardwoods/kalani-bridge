@@ -35,7 +35,7 @@ export default function LandingPage() {
             <IconMapPin className="size-3.5" />
             Waimānalo, Hawaiʻi · us-west-2
           </Badge>
-          <h1 className="max-w-3xl font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+          <h1 className="max-w-4xl font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             The webhooks that keep{" "}
             <span className="text-brand">hardwood inventory</span> in sync.
           </h1>

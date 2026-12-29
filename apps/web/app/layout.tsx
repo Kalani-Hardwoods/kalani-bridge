@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Geist_Mono, Inter, Playfair_Display } from "next/font/google"
+import { Geist_Mono, Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import { cn } from "@workspace/ui/lib/utils"
@@ -23,12 +23,15 @@ export const viewport: Viewport = {
   ],
 }
 
-const playfairDisplayHeading = Playfair_Display({
+const fontHeading = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-heading",
 })
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+const fontSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+})
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -47,8 +50,8 @@ export default function RootLayout({
         "antialiased",
         fontMono.variable,
         "font-sans",
-        inter.variable,
-        playfairDisplayHeading.variable
+        fontSans.variable,
+        fontHeading.variable
       )}
     >
       <body>{children}</body>
