@@ -14,7 +14,6 @@ A mobile app to manage inventory.
 
 AWS infrastructure that connects AppSheet to Shopify.
 
-
 ### Shopify
 
 The Kalani Hardwoods ecommerce store.
@@ -26,6 +25,6 @@ The source code is hosted on a public GitHub repository.
 > [!WARNING]
 > Do not hard-code production URLs and API keys.
 
-## Deployment 
+## Deployment
 
 This website is deployed to Vercel. A Neon database is required for authentication. All sensitive values should be stored in the database and accessed through a valid user session with the required roles.
