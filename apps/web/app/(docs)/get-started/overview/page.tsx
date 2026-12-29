@@ -57,7 +57,7 @@ export default function OverviewPage() {
           Setup
         </h2>
         <ol>
-          <li className="list-decimal">Get setup with AWS</li>
+          <li className="list-decimal list-inside">Get setup with AWS</li>
         </ol>
       </section>
       <section className="space-y-4 text-sm leading-relaxed text-muted-foreground">

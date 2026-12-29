@@ -67,7 +67,7 @@ export default function DocsLayout({
             <SidebarTrigger className="-ml-1" />
             <Separator
               orientation="vertical"
-              className="mr-1 data-[orientation=vertical]:h-4"
+              className="mr-1 data-vertical:h-4 data-vertical:self-center"
             />
             <Breadcrumb>
               <BreadcrumbList>
