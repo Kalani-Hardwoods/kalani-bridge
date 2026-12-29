@@ -41,7 +41,7 @@ export default function DocsLayout({
         >
           <SidebarHeader>
             <Link href="/" className="flex items-center gap-2.5 px-2 py-1.5">
-              <BridgeLogo variant="mark" className="size-8" />
+              <BridgeLogo className="size-8" />
               <div className="flex flex-col leading-tight">
                 <span className="font-heading text-sm font-semibold">
                   Kalani Bridge
