@@ -51,7 +51,7 @@ export default function RotateAppSheetKeyPage() {
           <p>
             Warm Lambda containers cache the secret with a TTL (see{" "}
             <Link
-              href="/get-started/deploy/lambda"
+              href="/tech/deploy/lambda"
               className="font-medium text-primary underline-offset-4 hover:underline"
             >
               Lambda

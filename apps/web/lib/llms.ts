@@ -74,7 +74,7 @@ Every sensitive step — creating IAM roles, deploying services, issuing keys �
 
 ### This site is documentation, not the bridge.
 
-The AWS service code (API Gateway, Lambda, EventBridge) lives in separate, locked-down repositories. This app only documents the setup and reads a little budget data. See [Hosting this site](/get-started/deploy/hosting).
+The AWS service code (API Gateway, Lambda, EventBridge) lives in separate, locked-down repositories. This app only documents the setup and reads a little budget data. See [Hosting this site](/tech/deploy/hosting).
 
 ### No self-serve accounts.
 
@@ -149,7 +149,7 @@ Two things. The sender no longer learns whether the work succeeded — the route
 
 ## Read the gotchas before you build any of this
 
-Several obvious ways to implement the path above do not work — a Lambda authorizer cannot see the body it would need to verify, an IAM role cannot authorize dead-letter delivery, and an AppSheet delete against the wrong column reports success while doing nothing. [The gotchas page](/get-started/hardening) lists each one and what this design does instead.
+Several obvious ways to implement the path above do not work — a Lambda authorizer cannot see the body it would need to verify, an IAM role cannot authorize dead-letter delivery, and an AppSheet delete against the wrong column reports success while doing nothing. [The gotchas page](/tech/hardening) lists each one and what this design does instead.
 
 ## Unchanged by this migration
 
@@ -257,7 +257,7 @@ ${llmsSections
 
 ## Optional
 
-- [Runbook on the web](/get-started/overview): The HTML docs, including AWS setup and deploy steps
+- [Runbook on the web](/tech/overview): The HTML docs, including AWS setup and deploy steps
 `
 
 export const llmsFullTxt = `${summary}

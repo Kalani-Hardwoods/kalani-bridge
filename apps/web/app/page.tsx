@@ -29,7 +29,7 @@ export default function LandingPage() {
             <LinkButton href="/login" variant="ghost" size="sm">
               Sign in
             </LinkButton>
-            <LinkButton href="/get-started/overview" size="sm">
+            <LinkButton href="/tech/overview" size="sm">
               Get started
               <IconArrowRight className="size-4" />
             </LinkButton>

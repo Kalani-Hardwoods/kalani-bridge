@@ -23,6 +23,7 @@ import {
 } from "@workspace/ui/components/breadcrumb"
 import {
   DocsBreadcrumbPage,
+  DocsGuideTitle,
   DocsNavigation,
 } from "@/app/(docs)/docs-navigation"
 
@@ -43,7 +44,7 @@ export default function DocsLayout({
                   Kalani Bridge
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  Get started
+                  <DocsGuideTitle />
                 </span>
               </div>
             </Link>
@@ -73,7 +74,7 @@ export default function DocsLayout({
               <BreadcrumbList>
                 <BreadcrumbItem className="hidden sm:block">
                   <BreadcrumbLink render={<Link href="/#guides" />}>
-                    All guides
+                    All Guides
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator className="hidden sm:block" />

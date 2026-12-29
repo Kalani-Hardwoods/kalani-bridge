@@ -35,7 +35,11 @@ export function GuidesList() {
             </ItemDescription>
             <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
               <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-              {post.pages ? <span>· {post.pages} pages</span> : null}
+              {post.pages ? (
+                <span>
+                  · {post.pages} {post.pages === 1 ? "page" : "pages"}
+                </span>
+              ) : null}
               {post.tags.map((tag) => (
                 <Badge
                   key={tag}

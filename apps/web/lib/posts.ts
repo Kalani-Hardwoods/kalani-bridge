@@ -1,6 +1,6 @@
 import type { Icon } from "@tabler/icons-react"
 import type { Route } from "next"
-import { IconKey, IconMailbox, IconRocket } from "@tabler/icons-react"
+import { IconBook, IconKey, IconMailbox, IconRocket } from "@tabler/icons-react"
 
 export type Post = {
   title: string
@@ -18,17 +18,17 @@ export type Post = {
 // Add a post here and it shows up on the homepage and in the docs sidebar.
 export const allPosts: Post[] = [
   {
-    title: "Set up",
-    href: "/get-started/overview",
+    title: "IT Administrator",
+    href: "/tech/overview",
     icon: IconRocket,
-    description: " Set up once, by hand, then it just runs.",
+    description: "Set up, deploy, and monitor Kalani Bridge on AWS.",
     date: "2026-10-20",
     tags: ["Runbook", "AWS"],
     pages: 15,
   },
   {
     title: "Maintenance",
-    href: "/get-started/hardening",
+    href: "/tech/hardening",
     icon: IconRocket,
     description:
       "The full runbook for moving the AppSheet to Shopify bridge off WebhookRelay and onto AWS: account setup, people, the budget robot, every service in build order, and how to keep it running.",
@@ -37,13 +37,14 @@ export const allPosts: Post[] = [
     pages: 15,
   },
   {
-    title: "Overview",
-    href: "/get-started/overview",
-    icon: IconRocket,
-    description: "Learn more about the application architecture.",
-    date: "2026-10-20",
-    tags: ["Runbook", "AWS"],
-    pages: 15,
+    title: "User Guide",
+    href: "/user-guide/overview",
+    icon: IconBook,
+    description:
+      "Learn how the shop uses AppSheet and Shopify to manage board listings.",
+    date: "2026-12-28",
+    tags: ["AppSheet", "Shopify"],
+    pages: 1,
   },
   {
     title: "Replaying failed deletes from the DLQ",

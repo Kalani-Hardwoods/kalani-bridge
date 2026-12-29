@@ -39,7 +39,7 @@ export const nav: NavSection[] = [
     items: [
       {
         title: "Overview",
-        href: "/get-started/overview",
+        href: "/tech/overview",
         icon: IconLayoutDashboard,
         description: "The llms.txt docs and their endpoints.",
       },
@@ -53,19 +53,19 @@ export const nav: NavSection[] = [
     items: [
       {
         title: "Account information",
-        href: "/get-started/aws/account",
+        href: "/tech/aws/account",
         icon: IconBuildingBank,
         description: "The akahione account and us-west-2.",
       },
       {
         title: "Adding people",
-        href: "/get-started/aws/users",
+        href: "/tech/aws/users",
         icon: IconUsersGroup,
         description: "IAM Identity Center users, roles, and naming.",
       },
       {
         title: "Budget monitor role",
-        href: "/get-started/aws/service-account",
+        href: "/tech/aws/service-account",
         icon: IconKey,
         description: "The one read-only automation identity.",
       },
@@ -79,43 +79,43 @@ export const nav: NavSection[] = [
     items: [
       {
         title: "What to build",
-        href: "/get-started/deploy",
+        href: "/tech/deploy",
         icon: IconServer2,
         description: "Every AWS component, in build order.",
       },
       {
         title: "API Gateway",
-        href: "/get-started/deploy/api-gateway",
+        href: "/tech/deploy/api-gateway",
         icon: IconApi,
         description: "Two public routes, HMAC on delete.",
       },
       {
         title: "EventBridge",
-        href: "/get-started/deploy/eventbridge",
+        href: "/tech/deploy/eventbridge",
         icon: IconArrowsSplit,
         description: "Bus, rules, retries, fan-out.",
       },
       {
         title: "Lambda",
-        href: "/get-started/deploy/lambda",
+        href: "/tech/deploy/lambda",
         icon: IconFunction,
         description: "The payload transformation, two handlers.",
       },
       {
         title: "Dead-letter queue",
-        href: "/get-started/deploy/dlq",
+        href: "/tech/deploy/dlq",
         icon: IconMailbox,
         description: "SQS safety net on the delete path.",
       },
       {
         title: "IAM roles",
-        href: "/get-started/deploy/iam-roles",
+        href: "/tech/deploy/iam-roles",
         icon: IconShieldLock,
         description: "The three least-privilege service roles.",
       },
       {
         title: "Hosting this site",
-        href: "/get-started/deploy/hosting",
+        href: "/tech/deploy/hosting",
         icon: IconCloudUpload,
         description: "How the docs app itself runs on AWS.",
       },
@@ -129,21 +129,33 @@ export const nav: NavSection[] = [
     items: [
       {
         title: "Gotchas",
-        href: "/get-started/hardening",
+        href: "/tech/hardening",
         icon: IconAlertTriangle,
         description: "The traps in this design, and how each is closed.",
       },
       {
         title: "Monitoring",
-        href: "/get-started/monitoring",
+        href: "/tech/monitoring",
         icon: IconActivityHeartbeat,
         description: "Alarms, spend, and the cutover checklist.",
       },
       {
         title: "Documentation",
-        href: "/get-started/documentation",
+        href: "/tech/documentation",
         icon: IconFileText,
         description: "How sensitive values are kept out of the docs.",
+      },
+    ],
+  },
+]
+
+export const userGuideNav: NavSection[] = [
+  {
+    items: [
+      {
+        title: "Overview",
+        href: "/user-guide/overview",
+        icon: IconLayoutDashboard,
       },
     ],
   },

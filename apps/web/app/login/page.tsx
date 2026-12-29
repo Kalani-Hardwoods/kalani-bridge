@@ -145,7 +145,7 @@ export default function LoginPage() {
               This form is intentionally non-functional. Authentication will be
               wired up manually — see{" "}
               <Link
-                href="/get-started/deploy/hosting"
+                href="/tech/deploy/hosting"
                 className="font-medium text-foreground underline-offset-4 hover:underline"
               >
                 Hosting this site

@@ -80,7 +80,7 @@ export default function ReplayDlqPage() {
           <p>
             Use the replay script from the{" "}
             <Link
-              href="/get-started/deploy/dlq"
+              href="/tech/deploy/dlq"
               className="font-medium text-primary underline-offset-4 hover:underline"
             >
               dead-letter queue guide
