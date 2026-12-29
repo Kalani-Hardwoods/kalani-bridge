@@ -36,9 +36,9 @@ export default function ConsoleBudgetsPage() {
         <IconInfoCircle className="size-4 text-brand" />
         <AlertTitle>You need billing access</AlertTitle>
         <AlertDescription>
-          Editing budgets requires the <em>Admins</em> permission set. The{" "}
-          <code>KalaniBillingViewer</code> role can see budgets but not change
-          them — by design.
+          Editing budgets requires the <code>AdministratorAccess</code>{" "}
+          permission set. The <code>KalaniBillingViewer</code> role can see
+          budgets but not change them — by design.
         </AlertDescription>
       </Alert>
 

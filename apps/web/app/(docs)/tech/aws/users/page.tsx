@@ -1,3 +1,4 @@
+import Link from "next/link"
 import {
   IconArrowRight,
   IconCrown,
@@ -43,52 +44,54 @@ const roles = [
   {
     icon: IconCrown,
     name: "Super admin",
-    set: "none — root email sign-in",
     policy: "AWS account root user (unrestricted)",
     badge: "Root user",
     tone: "destructive" as const,
-    who: "Not a permission set. Super admin means signing in to the AWS console with the account's root email and password. Root can do things no permission set can: closing the account, changing the root email, and restoring access if Identity Center breaks. Use it only for those tasks.",
+    who: "Sign in to the regular AWS console (not the Identity Center link) with the account's root email and password to perform certain tasks like closing the account, changing the root email, and restoring access if Identity Center breaks.",
     keep: "1 person, with MFA on the root email",
     wide: true,
   },
   {
     icon: IconShieldLock,
-    name: "Admins",
-    set: "Admins",
+    name: "Administrator",
+    set: "AdministratorAccess",
     policy: "AdministratorAccess",
     badge: "1 hour session",
     tone: "destructive" as const,
-    who: "The second-highest level, and the highest you can assign through Identity Center. Break-glass only: creating IAM roles, first-time deploys, anything this runbook marks as manual.",
+    who: "The second-highest level, and the highest you can assign through Identity Center. Use it only when a task needs it: adding people, creating IAM roles, storing secrets, editing budgets, or deleting bridge resources.",
     keep: "1–2 people max",
   },
   {
     icon: IconRocket,
     name: "Bridge deployer",
     set: "KalaniBridgeDeployer",
-    policy: "PowerUserAccess (no IAM write)",
+    group: "BridgeDeployers",
+    policy: "ViewOnlyAccess + bridge resources only",
     badge: "4 hour session",
     tone: "primary" as const,
-    who: "Ships changes to the bridge: updating Lambda code, redeploying API Gateway stages, editing EventBridge rules.",
+    who: "The day-to-day role. Ships changes to the bridge: Lambda code, API Gateway routes, EventBridge rules, the queue, and alarms, in us-west-2 only. It can't create IAM roles, read secrets directly, manage people, or change the other websites in this account.",
     keep: "Whoever maintains the bridge",
   },
   {
     icon: IconTool,
     name: "Bridge operator",
     set: "KalaniBridgeOperator",
-    policy: "Scoped read + operate",
+    group: "BridgeOperators",
+    policy: "ViewOnlyAccess + logs and replay",
     badge: "8 hour session",
     tone: "primary" as const,
-    who: "Day-to-day operations: reading CloudWatch logs, redriving the DLQ, re-running a failed event. No code changes.",
+    who: "Day-to-day operations: reading the bridge's CloudWatch logs and alarms, and replaying failed events from the dead-letter queue. No code or configuration changes.",
     keep: "On-call / support",
   },
   {
     icon: IconReceipt2,
     name: "Billing viewer",
     set: "KalaniBillingViewer",
-    policy: "Billing + ViewOnlyAccess",
+    group: "BillingViewers",
+    policy: "AWSBillingReadOnlyAccess",
     badge: "8 hour session",
     tone: "muted" as const,
-    who: "Read-only. Checking spend, budgets, and usage without touching any resource.",
+    who: "Read-only. Checks spend, budgets, and usage. It can't change budgets or payment methods, or see any other resource.",
     keep: "Anyone who watches cost",
   },
 ]
@@ -113,8 +116,7 @@ export default function AwsUsersPage() {
         </h2>
         <p className="text-sm text-muted-foreground">
           Listed from most to least access. Super admin is the AWS root user and
-          lives outside Identity Center; the other four are permission sets you
-          assign to people.
+          lives outside Identity Center. The other four are permission sets.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           {roles.map((r) => (
@@ -147,9 +149,12 @@ export default function AwsUsersPage() {
                   </Badge>
                 </div>
                 <CardTitle className="pt-2 text-base">{r.name}</CardTitle>
-                <CardDescription className="font-mono text-xs">
-                  set: {r.set}
-                </CardDescription>
+                {r.set && (
+                  <CardDescription className="font-mono text-xs">
+                    set: {r.set}
+                    {r.group && <> · group: {r.group}</>}
+                  </CardDescription>
+                )}
               </CardHeader>
               <CardContent className="flex-1 space-y-3">
                 <p className="text-sm text-muted-foreground">{r.who}</p>
@@ -175,9 +180,10 @@ export default function AwsUsersPage() {
           <Step n={1} title="Open the Identity Center users list">
             <p>
               From the console, go to{" "}
-              <strong>IAM Identity Center → Users</strong>. Make sure the region
-              selector still reads a global service — Identity Center is not
-              region-bound, but the account resources are in us-west-2.
+              <strong>IAM Identity Center → Users</strong> using
+              AdministratorAccess. Set the region selector to{" "}
+              <strong>us-east-1</strong>, where Identity Center is managed. The
+              bridge itself is still built in us-west-2.
             </p>
           </Step>
           <Step n={2} title="Create the user">
@@ -188,25 +194,30 @@ export default function AwsUsersPage() {
               never type or see their password.
             </p>
           </Step>
-          <Step n={3} title="Assign the account and permission set">
+          <Step n={3} title="Add them to one group">
             <p>
-              Under <strong>AWS accounts</strong>, select{" "}
-              <strong>akahione (312635943953)</strong>, then attach the single
-              permission set that matches their job from the list above. Super
-              admin can&apos;t be assigned here — it&apos;s the root email
-              sign-in. Resist stacking multiple sets on one person.
+              Under <strong>Groups</strong>, add them to the one group that
+              matches their job from the list above. The group already carries
+              the right permission set for the akahione account, so there is
+              nothing else to attach.
+            </p>
+            <p>
+              Administrator has no group on purpose. Assign it to a named person
+              under <strong>AWS accounts</strong>, and give them an everyday
+              group too so they don&apos;t work as an administrator all day.
             </p>
           </Step>
           <Step n={4} title="Confirm the session duration">
             <p>
-              Shorter is safer. Admins get 1 hour; everyday roles get 4–8. The
-              user re-authenticates through the portal when a session expires.
+              Shorter is safer. Administrators get 1 hour; everyday roles get
+              4–8. The user re-authenticates through the portal when a session
+              expires.
             </p>
           </Step>
           <Step n={5} title="Verify from the portal">
             <p>
-              Have the user sign in at the access portal and confirm they see
-              only the akahione account with the expected role tile.
+              Have the user sign in at the access portal, register MFA, and
+              confirm they see only the akahione account with the expected role.
             </p>
             <CodeBlock
               shell
@@ -261,9 +272,11 @@ export default function AwsUsersPage() {
         <IconUserPlus className="size-4 text-brand" />
         <AlertTitle>Off-boarding is the same list, in reverse</AlertTitle>
         <AlertDescription>
-          When someone leaves, remove their user in Identity Center. Because
-          there are no standalone IAM users or shared passwords, that one action
-          fully revokes their access.
+          When someone leaves, disable their user in Identity Center, then
+          delete it. They can&apos;t sign in again, but a role session that is
+          already open can last until it expires, up to 8 hours. This only works
+          if nobody has a standalone IAM user, access key, or shared password,
+          so check <strong>IAM → Users</strong> for leftovers too.
         </AlertDescription>
       </Alert>
 
@@ -272,10 +285,11 @@ export default function AwsUsersPage() {
         <AlertTitle>Permission sets, not IAM users</AlertTitle>
         <AlertDescription>
           In Identity Center, a &quot;role&quot; is a{" "}
-          <strong>permission set</strong> assigned to a user for the akahione
-          account. Grant the narrowest set that lets someone do their job; reach
-          for <em>Admins</em> only when a task truly needs it, and sign in as
-          root (super admin) only for the few tasks that require it.
+          <strong>permission set</strong> for the akahione account, given to
+          people through a group. Grant the narrowest one that lets someone do
+          their job. Use AdministratorAccess only when a task truly needs it,
+          and <Link href="/tech/hardening#super-admin">super admin</Link> only
+          for the few tasks that require root.
         </AlertDescription>
       </Alert>
 

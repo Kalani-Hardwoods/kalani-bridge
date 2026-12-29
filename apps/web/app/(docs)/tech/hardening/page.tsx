@@ -5,6 +5,8 @@ import {
   IconArrowRight,
   IconBug,
   IconCoin,
+  IconCrown,
+  IconReceipt2,
   IconRepeat,
   IconShieldLock,
 } from "@tabler/icons-react"
@@ -312,6 +314,60 @@ export default function HardeningPage() {
             </AccordionItem>
           ))}
         </Accordion>
+      </section>
+
+      <section id="super-admin" className="scroll-mt-24 space-y-4">
+        <h2 className="font-heading text-xl font-semibold">
+          Super admin and billing
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          AdministratorAccess is the highest role you can assign, but it is not
+          the highest level of access. Above it sits the super admin: the AWS
+          root user, reached by signing in with the{" "}
+          <Link href="/tech/aws/account">root email</Link> instead of the access
+          portal.
+        </p>
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="rounded-2xl border border-border/60 bg-card/40 p-5">
+            <div className="flex size-10 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
+              <IconCrown className="size-5" />
+            </div>
+            <h3 className="mt-3 font-heading text-base font-semibold">
+              When you need super admin
+            </h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Only for what no role can do: closing the account, changing the
+              root email, or restoring access if Identity Center breaks. Keep it
+              to one person, with MFA on, and sign out when the task is done.
+              See <Link href="/tech/aws/users">all permission levels</Link>.
+            </p>
+          </div>
+          <div
+            id="billing"
+            className="scroll-mt-24 rounded-2xl border border-border/60 bg-card/40 p-5"
+          >
+            <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-brand">
+              <IconReceipt2 className="size-5" />
+            </div>
+            <h3 className="mt-3 font-heading text-base font-semibold">
+              Billing and cost efficiency
+            </h3>
+            <div className="mt-1 space-y-2 text-sm text-muted-foreground">
+              <p>
+                To check spend, use <code>KalaniBillingViewer</code>, not super
+                admin. If billing pages deny even an administrator, the super
+                admin has to turn on <strong>IAM access to billing</strong> once
+                in the account settings.
+              </p>
+              <p>
+                Build everything in us-west-2. Resources left in another region
+                keep charging while staying out of sight in the console, and
+                traffic between regions costs extra. Track the total under{" "}
+                <Link href="/tech/monitoring#budget">Budget &amp; usage</Link>.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="space-y-4">

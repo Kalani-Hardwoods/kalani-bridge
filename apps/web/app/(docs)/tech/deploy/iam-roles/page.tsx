@@ -280,10 +280,10 @@ export default function IamRolesPage() {
         <AlertTitle>Create by hand, in the console</AlertTitle>
         <AlertDescription>
           Role creation is a sensitive action, so do it manually under the{" "}
-          <em>Admins</em> permission set: IAM → Roles → Create role → Custom
-          trust policy, paste the trust JSON, then attach the matching
-          permission policy. Once created, the services use them automatically
-          forever.
+          <code>AdministratorAccess</code> permission set: IAM → Roles → Create
+          role → Custom trust policy, paste the trust JSON, then attach the
+          matching permission policy. Once created, the services use them
+          automatically forever.
         </AlertDescription>
       </Alert>
 

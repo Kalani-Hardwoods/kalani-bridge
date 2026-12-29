@@ -85,19 +85,21 @@ export default function AwsAccountPage() {
             </ItemMedia>
             <ItemContent>
               <ItemTitle className="flex items-center gap-2">
-                super admin
+                Which role to use
                 <Badge className="bg-primary/15 text-brand hover:bg-primary/15">
-                  AdministratorAccess
+                  KalaniBridgeDeployer
                 </Badge>
               </ItemTitle>
-              <ItemDescription>
-                For day-to-day work, please use the SystemAdministrator role
-                because it has only the neccessary permissions. For more access,
-                use the AdministratorAccess role, which is essentially the
-                &ldquo;super admin&rdquo;.{" "}
-                <Link href="/tech/aws/service-account">
-                  <i>Need even more access, like billing?</i>
-                </Link>
+              <ItemDescription className="line-clamp-none">
+                For day-to-day work on the bridge, use KalaniBridgeDeployer. It
+                has only the necessary permissions. Switch to
+                AdministratorAccess only for tasks that need it, such as
+                creating IAM roles or adding people. Compare{" "}
+                <Link href="/tech/aws/users">all permission levels</Link>.{" "}
+                <i>
+                  Need even more access? See{" "}
+                  <Link href="/tech/hardening#super-admin">super admin</Link>.
+                </i>
               </ItemDescription>
             </ItemContent>
           </Item>
@@ -129,7 +131,7 @@ export default function AwsAccountPage() {
         <IconMapPin className="size-4 text-brand" />
         <AlertTitle>
           Always build in us-west-2. For more information, see{" "}
-          <Link href="/tech/hardening">cost efficiency</Link>.
+          <Link href="/tech/hardening#billing">cost efficiency</Link>.
         </AlertTitle>
       </Alert>
 
