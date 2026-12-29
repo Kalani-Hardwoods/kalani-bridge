@@ -1,6 +1,6 @@
 # Kalani Bridge — Get started copy review
 
-Start the walkthrough at [Get started](http://localhost:3000/get-started/overview). The shorter URL, `/get-started/`, returned a 404 during review.
+Start the walkthrough at [IT Administrator Overview](http://localhost:3100/tech/overview).
 
 The guide contains useful technical detail. It shifts between a tutorial, an architectural explanation, and an operations manual without always telling readers which task they're working on. Agree on the purpose and voice of each section before rewriting individual pages.
 
@@ -24,11 +24,11 @@ Review one section at a time. The links below point to the current local pages.
 
 | Session                         | Pages                                                                                                                                                                                                                                                                                                                                                                                              | Review objective                                                            |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| 1. Introduction                 | [Overview](http://localhost:3000/get-started/overview)                                                                                                                                                                                                                                                                                                                                             | Establish the project purpose, audience, architecture, and reading order.   |
-| 2. AWS foundation               | [Account](http://localhost:3000/get-started/aws/account), [Adding people](http://localhost:3000/get-started/aws/users), [Budget role](http://localhost:3000/get-started/aws/service-account)                                                                                                                                                                                                       | Clarify account ownership, access, permissions, and prerequisites.          |
-| 3. Deployment                   | [What to build](http://localhost:3000/get-started/deploy), [IAM roles](http://localhost:3000/get-started/deploy/iam-roles), [Dead-letter queue](http://localhost:3000/get-started/deploy/dlq), [Lambda](http://localhost:3000/get-started/deploy/lambda), [EventBridge](http://localhost:3000/get-started/deploy/eventbridge), [API Gateway](http://localhost:3000/get-started/deploy/api-gateway) | Make the implementation sequence accurate, consistent, and actionable.      |
-| 4. Operations                   | [Gotchas](http://localhost:3000/get-started/hardening), [Monitoring](http://localhost:3000/get-started/monitoring), [Budgets](http://localhost:3000/get-started/console/budgets)                                                                                                                                                                                                                   | Separate deployment verification, troubleshooting, and ongoing maintenance. |
-| 5. Documentation infrastructure | [Hosting](http://localhost:3000/get-started/deploy/hosting), [Documentation](http://localhost:3000/get-started/documentation), [AI index](http://localhost:3000/llms.txt), [Full text](http://localhost:3000/llms-full.txt)                                                                                                                                                                        | Separate the documentation site's infrastructure from the bridge itself.    |
+| 1. Introduction                 | [Overview](http://localhost:3100/tech/overview)                                                                                                                                                                                                                                                                                                                                             | Establish the project purpose, audience, architecture, and reading order.   |
+| 2. AWS foundation               | [Account](http://localhost:3100/tech/aws/account), [Adding people](http://localhost:3100/tech/aws/users), [Budget role](http://localhost:3100/tech/aws/service-account)                                                                                                                                                                                                       | Clarify account ownership, access, permissions, and prerequisites.          |
+| 3. Deployment                   | [What to build](http://localhost:3100/tech/deploy), [IAM roles](http://localhost:3100/tech/deploy/iam-roles), [Dead-letter queue](http://localhost:3100/tech/deploy/dlq), [Lambda](http://localhost:3100/tech/deploy/lambda), [EventBridge](http://localhost:3100/tech/deploy/eventbridge), [API Gateway](http://localhost:3100/tech/deploy/api-gateway) | Make the implementation sequence accurate, consistent, and actionable.      |
+| 4. Operations                   | [Gotchas](http://localhost:3100/tech/hardening), [Monitoring](http://localhost:3100/tech/monitoring), [Budgets](http://localhost:3100/tech/console/budgets)                                                                                                                                                                                                                   | Separate deployment verification, troubleshooting, and ongoing maintenance. |
+| 5. Documentation infrastructure | [Hosting](http://localhost:3100/tech/deploy/hosting), [Documentation](http://localhost:3100/tech/documentation), [AI index](http://localhost:3000/llms.txt), [Full text](http://localhost:3000/llms-full.txt)                                                                                                                                                                        | Separate the documentation site's infrastructure from the bridge itself.    |
 
 ### Checklist for each page
 
@@ -184,7 +184,7 @@ Follow these guides to configure and deploy the bridge.
 4. Test both inventory workflows.
 5. Switch over from WebhookRelay and monitor the results.
 
-**[Start with your AWS account →](http://localhost:3000/get-started/aws/account)**
+**[Start with your AWS account →](http://localhost:3100/tech/aws/account)**
 
 ---
 
@@ -192,7 +192,6 @@ Follow these guides to configure and deploy the bridge.
 
 | Priority | Finding                                                                                             |
 | -------- | --------------------------------------------------------------------------------------------------- |
-| High     | `/get-started/` returns a 404. The working entry point is `/get-started/overview`.                  |
 | High     | The sidebar deployment order contradicts the installation instructions.                             |
 | High     | The navigation description references three IAM roles, while the deployment guide specifies four.   |
 | High     | The deployment journey ends at documentation hosting without leading readers through cutover.       |
