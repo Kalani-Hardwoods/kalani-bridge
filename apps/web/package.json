@@ -13,10 +13,10 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
-    "@tabler/icons-react": "^3.55.0",
+    "@tabler/icons-react": "^3.62.0",
     "@workspace/ui": "workspace:*",
     "linkedom": "^0.18.15",
-    "next": "16.5.0",
+    "next": "16.5.3",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -25,12 +25,12 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@workspace/eslint-config": "workspace:^",
     "@workspace/typescript-config": "workspace:*",
     "eslint": "^9.39.5",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }
