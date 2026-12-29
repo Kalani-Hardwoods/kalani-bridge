@@ -92,11 +92,10 @@ export default function AwsAccountPage() {
                 </Badge>
               </ItemTitle>
               <ItemDescription className="line-clamp-none">
-                For day-to-day work on the bridge, use KalaniBridgeDeployer. It
+                For day-to-day work use the KalaniBridgeDeployer role. It
                 has only the necessary permissions. Switch to
                 AdministratorAccess only for tasks that need it, such as
-                creating IAM roles or adding people. Compare{" "}
-                <Link href="/tech/aws/users">all permission levels</Link>.{" "}
+                creating IAM roles or adding people.{" "}
                 <i>
                   Need even more access? See{" "}
                   <Link href="/tech/hardening#super-admin">super admin</Link>.
